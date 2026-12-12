@@ -33,6 +33,28 @@ test('optional English article bodies must point to a local Markdown file', asyn
   assert.deepEqual((await f.check()).errors, [])
 })
 
+test('all published articles, chapters, inspirations and Sparks have separate English editions', async () => {
+  const root = path.join(__dirname, '..', 'public')
+  const read = async file => JSON.parse(await fs.readFile(path.join(root, file), 'utf8'))
+  const entries = []
+  for (const name of ['posts', 'inspirations', 'sparks']) entries.push(...await read('data/' + name + '.json'))
+  for (const { id } of await read('data/works.json')) {
+    const book = await read('works/' + id + '.json')
+    for (const ch of book.chapters) entries.push({ ...ch, md: `/chapters/${id}/${ch.id}.md` })
+  }
+  const editions = new Set()
+  for (const item of entries) {
+    if (item.title) assert.ok(item.en?.title, item.md)
+    assert.ok(item.en?.md, item.md)
+    assert.ok(!editions.has(item.en.md), item.en.md)
+    editions.add(item.en.md)
+    const original = await fs.readFile(path.join(root, item.md), 'utf8')
+    const translation = await fs.readFile(path.join(root, item.en.md), 'utf8')
+    assert.notEqual(translation.trim(), original.trim(), item.md)
+    assert.match(translation, /[a-zA-Z]{3,}/, item.md)
+  }
+})
+
 test('valid static content and external Markdown links pass', async t => {
   const f = await fixture(t)
   await f.write('blog/hello.md', '[external](https://example.com/a.png)\n![image](/images/avatar.png)')

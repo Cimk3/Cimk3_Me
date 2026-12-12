@@ -8,7 +8,8 @@
       "id": "ru_nian-ch1",
       "title": "第一章 思念",
       "en": {
-        "title": "Chapter 1: Longing"
+        "title": "Chapter 1: Longing",
+        "md": "/chapters/ru_nian/ru_nian-ch1.en.md"
       },
       "kind": "story"
     },
@@ -16,14 +17,15 @@
       "id": "ru_nian-ch2",
       "title": "第二章 重逢",
       "en": {
-        "title": "Chapter 2: Reunion"
+        "title": "Chapter 2: Reunion",
+        "md": "/chapters/ru_nian/ru_nian-ch2.en.md"
       },
       "kind": "story"
     }
   ],
   "en": {
     "title": "Ru Nian",
-    "description": "A special episode and a preview of the main story."
+    "description": "A story of Chi Yuwan and Ye Tianqiu. A glimpse of what lies ahead in the main novel, and a tale you can read on its own."
   },
   "readingGuide": {
     "genre": "修仙 · 情感 · 特别篇",

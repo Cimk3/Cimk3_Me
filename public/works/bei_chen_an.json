@@ -11,49 +11,49 @@
     {
       "id": "1",
       "title": "第一章 调任",
-      "en": { "title": "Chapter 1: Reassignment" },
+      "en": { "title": "Chapter 1: Reassignment", "md": "/chapters/bei_chen_an/1.en.md" },
       "kind": "story"
     },
     {
       "id": "2",
       "title": "第二章 二十万元",
-      "en": { "title": "Chapter 2: Two Hundred Thousand Yuan" },
+      "en": { "title": "Chapter 2: Two Hundred Thousand Yuan", "md": "/chapters/bei_chen_an/2.en.md" },
       "kind": "story"
     },
     {
       "id": "3",
       "title": "第三章 两条账",
-      "en": { "title": "Chapter 3: Two Money Trails" },
+      "en": { "title": "Chapter 3: Two Money Trails", "md": "/chapters/bei_chen_an/3.en.md" },
       "kind": "story"
     },
     {
       "id": "4",
       "title": "第四章 北辰与五席",
-      "en": { "title": "Chapter 4: Beichen and the Five Seats" },
+      "en": { "title": "Chapter 4: Beichen and the Five Seats", "md": "/chapters/bei_chen_an/4.en.md" },
       "kind": "story"
     },
     {
       "id": "5",
       "title": "第五章 旧账与遗命",
-      "en": { "title": "Chapter 5: Old Accounts and Last Instructions" },
+      "en": { "title": "Chapter 5: Old Accounts and Last Instructions", "md": "/chapters/bei_chen_an/5.en.md" },
       "kind": "story"
     },
     {
       "id": "6",
       "title": "第六章 诱饵",
-      "en": { "title": "Chapter 6: The Bait" },
+      "en": { "title": "Chapter 6: The Bait", "md": "/chapters/bei_chen_an/6.en.md" },
       "kind": "story"
     },
     {
       "id": "7",
       "title": "第七章 御前奏报",
-      "en": { "title": "Chapter 7: A Report to the Throne" },
+      "en": { "title": "Chapter 7: A Report to the Throne", "md": "/chapters/bei_chen_an/7.en.md" },
       "kind": "story"
     },
     {
       "id": "8",
       "title": "第八章 天子执棋",
-      "en": { "title": "Chapter 8: The Emperor’s Move" },
+      "en": { "title": "Chapter 8: The Emperor’s Move", "md": "/chapters/bei_chen_an/8.en.md" },
       "kind": "story"
     }
   ]

@@ -21,6 +21,6 @@ Oh, and I renamed Food & Table to Fangcun District a while ago. Guess what it wa
 ~~Turns out “Recent updates” was overdue for an update.~~
 
 If you’re looking for the music controls, I moved those buttons from the bottom left to the top right. Click the headphones to play a song.<br>
-I wrote an English version of this post too, which I suppose you’ve figured out by now. You can switch back to Chinese with the **中** button in the top right. The older posts are still in Chinese.
+Oh, and this post has an English version, as you’ve probably gathered by now. I went back and translated the older ones too. Click **中** in the top right if you’d like to read the originals.
 
 Thanks for reading ❤️

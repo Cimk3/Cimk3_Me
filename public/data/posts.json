@@ -7,7 +7,8 @@
     "md": "/blog/hello.md",
     "en": {
       "title": "What’s on this site",
-      "summary": "I post my tools, games and fiction here. This is a quick tour."
+      "summary": "I post my tools, games and fiction here. This is a quick tour.",
+      "md": "/blog/hello.en.md"
     },
     "category": "essay"
   },
@@ -19,7 +20,8 @@
     "md": "/blog/recommend.md",
     "en": {
       "title": "Why I like Jeremy Brett’s Sherlock Holmes",
-      "summary": "What I love about Jeremy Brett’s Holmes, from the way he plays the detective to the atmosphere of the series."
+      "summary": "What I love about Jeremy Brett’s Holmes, from the way he plays the detective to the atmosphere of the series.",
+      "md": "/blog/recommend.en.md"
     },
     "category": "essay"
   },
@@ -31,7 +33,8 @@
     "md": "/blog/作品上线.md",
     "en": {
       "title": "Ru Nian is online",
-      "summary": "I was still revising the main story when I posted this reunion between Chi Yuwan and Ye Tianqiu. The story page has a reading guide."
+      "summary": "I was still revising the main story when I posted this reunion between Chi Yuwan and Ye Tianqiu. The story page has a reading guide.",
+      "md": "/blog/firstWork.en.md"
     },
     "category": "announcement"
   },
@@ -43,7 +46,8 @@
     "md": "/blog/正篇上线.md",
     "en": {
       "title": "Heaven and Humanity as One is online",
-      "summary": "The first chapter was only about 2,000 Chinese characters long. I split it into three and decided to rework the cultivation ranks."
+      "summary": "The first chapter was only about 2,000 Chinese characters long. I split it into three and decided to rework the cultivation ranks.",
+      "md": "/blog/trhy_p_start.en.md"
     },
     "category": "announcement"
   },
@@ -55,7 +59,8 @@
     "md": "/blog/bei-chen-an-launch.md",
     "en": {
       "title": "The Beichen Case opens with the Qingyun investigation",
-      "summary": "The first eight chapters of my mystery novel are online, from Reassignment to The Emperor’s Move."
+      "summary": "The first eight chapters of my mystery novel are online, from Reassignment to The Emperor’s Move.",
+      "md": "/blog/bei-chen-an-launch.en.md"
     },
     "category": "announcement"
   },
@@ -67,7 +72,8 @@
     "md": "/blog/operation-iron-rain-site-update.md",
     "en": {
       "title": "Operation // Iron Rain is playable online",
-      "summary": "The game now runs in your browser. I also cut the three book covers from about 9.4 MiB to 315 KiB and trimmed the initial JavaScript download."
+      "summary": "The game now runs in your browser. I also cut the three book covers from about 9.4 MiB to 315 KiB and trimmed the initial JavaScript download.",
+      "md": "/blog/operation-iron-rain-site-update.en.md"
     },
     "category": "announcement"
   },

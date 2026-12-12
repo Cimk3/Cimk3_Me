@@ -20,10 +20,10 @@ npm run build
 | --- | --- | --- |
 | 首页资料 | `public/data/profile.json` | `zh/en` 中的标语与简介 |
 | 项目 | `public/data/projects.json` | `zh/en` 中的标题、简介、标签、亮点与可选制作方式 |
-| 文章 | `public/data/posts.json`、`public/blog/*.md` | 标题、摘要和中文正文，英文正文可选 |
-| 灵感 | `public/data/inspirations.json`、`public/inspirations/*.md` | 标题；正文保留中文 |
-| 作品 | `public/data/works.json`、`public/works/*.json` | 标题、简介与章节目录；正文保留中文 |
-| 小说正文 | `public/chapters/<作品ID>/<章节ID>.md` | 保留中文 |
+| 文章 | `public/data/posts.json`、`public/blog/*.md` | 中英文标题、摘要和正文 |
+| 灵感 | `public/data/inspirations.json`、`public/inspirations/*.md` | 中英文标题和正文 |
+| 作品 | `public/data/works.json`、`public/works/*.json` | 中英文标题、简介与章节目录 |
+| 小说正文 | `public/chapters/<作品ID>/<章节ID>.md` | 英文版同目录，文件名以 `.en.md` 结尾 |
 | 联系方式 | `public/data/contacts.json` | 渠道名称由 `key` 对应界面翻译 |
 | 音乐 | `public/data/music.json` | 歌单名称保留原文，播放反馈双语 |
 
@@ -40,7 +40,7 @@ npm run build
 }
 ```
 
-缺少英文时，页面按字段回退中文；检查命令会报告缺译，发布前应补齐。文章的 `md` 指向中文正文。需要双语正文时，在 `en` 中补充 `md`，例如 `/blog/site-redesign.en.md`。切换语言时按需加载对应文件。未提供英文正文的文章在英文界面仍显示中文提示。
+缺少英文时，页面按字段回退中文；检查命令会报告缺译，发布前应补齐。文章、灵感和 Sparks 的 `md` 指向中文正文。英文版在同一条目中填写 `en.md`，例如 `/blog/site-redesign.en.md`。小说中文章节沿用原路径，英文路径写入作品详情的 `chapters[].en.md`，例如 `/chapters/ru_nian/ru_nian-ch1.en.md`。英文正文从首段开始，页头自动显示译名。页面只加载当前语言的正文，未设置英文路径时提示并显示中文原文。
 
 ## 项目卡片
 
@@ -146,12 +146,13 @@ npm run build
     "id": "first-spark",
     "date": "2026-11-23T20:00:00+08:00",
     "title": "一个想法",
-    "md": "/sparks/first-spark.md"
+    "md": "/sparks/first-spark.md",
+    "en": { "title": "An idea", "md": "/sparks/first-spark.en.md" }
   }
 ]
 ```
 
-`id` 使用唯一且非空的字符串，`date` 使用真实发布时间和时区，`title` 可省略，`md` 指向 `public/sparks/` 中的 `.md` 文件。日期按上海时区显示。作者姓名与头像取自 `public/data/profile.json`。标题和正文保留原文，界面提示支持中英文。
+`id` 使用唯一且非空的字符串，`date` 使用真实发布时间和时区，`title` 可省略，`md` 指向 `public/sparks/` 中的 `.md` 文件。日期按上海时区显示。作者姓名与头像取自 `public/data/profile.json`。有标题时请同时填写英文标题，正文使用独立的英文文件。
 
 正文示例
 

@@ -52,6 +52,16 @@ async function validateContent(projectRoot) {
     if (relative.startsWith('..') || path.isAbsolute(relative)) { report(source, `资源路径超出 public: ${value}`); return }
     resources.add(JSON.stringify({ source, value, relative }))
   }
+  function englishBody(item, folder, at) {
+    const md = item.en?.md
+    if (md === undefined) return
+    const filename = typeof md === 'string' && md.startsWith(folder) ? md.slice(folder.length) : ''
+    if (!/^[^/\\?#%]+\.md$/.test(filename) || md === item.md) {
+      report(`${at}.en.md`, `英文正文应为 ${folder} 下的独立 Markdown 文件`)
+      return
+    }
+    resource(md, `${at}.en.md`)
+  }
   const publicFiles = await filesBelow(publicRoot)
   for (const file of publicFiles.filter(file => file.endsWith('.json'))) {
     const source = path.relative(publicRoot, file).replaceAll('\\', '/')
@@ -151,6 +161,8 @@ async function validateContent(projectRoot) {
           }
         }
         if (name === 'sparks') {
+          englishBody(item, '/sparks/', at)
+          if (item.title && item.en?.md) requireText(item.en.title, `${at}.en.title`)
           requireText(item.id, `${at}.id`)
           if (item.title !== undefined && !text(item.title)) report(`${at}.title`, '标题必须为非空文本或省略')
           if (typeof item.date !== 'string' || !item.date.includes('T') || !Number.isFinite(dateValue(item.date))) report(`${at}.date`, '无效 Spark 日期，应为含时区的 ISO 时间')
@@ -162,12 +174,10 @@ async function validateContent(projectRoot) {
           bilingual(item, ['title', 'summary'], at)
           if (!Number.isFinite(dateValue(item.date)) || !item.date.includes('T')) report(`${at}.date`, '无效文章日期，应为含时区的 ISO 时间')
           resource(item.md, `${at}.md`)
-          if (item.en?.md !== undefined) {
-            if (!text(item.en.md) || !/^\/blog\/[^?#]+\.md$/.test(item.en.md)) report(`${at}.en.md`, '英文正文应为 /blog/ 下的 Markdown 文件')
-            else resource(item.en.md, `${at}.en.md`)
-          }
+          englishBody(item, '/blog/', at)
         }
         if (name === 'inspirations') {
+          englishBody(item, '/inspirations/', at)
           bilingual(item, ['title'], at)
           if (!/^\d{4}-\d{2}-\d{2}$/.test(item.time) || !Number.isFinite(dateValue(item.time))) report(`${at}.time`, '无效日期，应为 YYYY-MM-DD')
           resource(item.md, `${at}.md`)
@@ -201,7 +211,11 @@ async function validateContent(projectRoot) {
         if (!object(chapter)) return
         bilingual(chapter, ['title'], `${source}.chapters[${index}]`)
         if (chapter.kind && !['story', 'reference'].includes(chapter.kind)) report(`${source}.chapters[${index}]`, '无效章节类型')
-        resource(`/chapters/${data.id}/${chapter.id}.md`, `${source}.chapters[${index}]`)
+        const at = `${source}.chapters[${index}]`
+        const folder = `/chapters/${data.id}/`
+        const md = `${folder}${chapter.id}.md`
+        resource(md, at)
+        englishBody({ md, en: chapter.en }, folder, at)
       })
       if (data.readingGuide) {
         const guide = data.readingGuide
@@ -218,6 +232,7 @@ async function validateContent(projectRoot) {
     const source = path.relative(publicRoot, file)
     const md = await fs.readFile(file, 'utf8')
     const spark = path.relative(publicRoot, file).replaceAll('\\', '/').startsWith('sparks/')
+    if (file.endsWith('.en.md') && !md.trim()) report(source, '英文正文不能为空')
     if (spark && !md.trim()) report(source, 'Spark 正文不能为空')
     marked.walkTokens(marked.lexer(md), token => {
       if (spark && ['image', 'html'].includes(token.type)) report(source, 'Spark 只展示文字，请删除图片或内嵌 HTML，或改用文字链接')

@@ -9,7 +9,7 @@ export const messages = {
     home: { featured: '从这里开始', featuredIntro: '一个小工具、一篇自我介绍，还有我的第一本修仙小说。', recent: '最近更新', allUpdates: '展开全部', fewerUpdates: '收起', recentIntro: '新项目、小说更新和网站改动都记在这里。', project: '项目', post: '文章', work: '小说', current: '近期推荐', viewProject: '查看项目' },
     sparks: { empty: '还没有发布 Spark。' },
     chapter: { directory: '返回目录', navigation: '章节切换', previous: '上一章', next: '下一章' },
-    novel: { guide: '阅读前说明', genre: '题材', relation: '和另一篇的关系', order: '先读哪篇', available: '站内已收录 {count} 章正文', latest: '最新一章', guideUpdated: '阅读说明更新于', start: '从正文开始', related: '读另一篇' },
+    novel: { guide: '阅读前说明', genre: '题材', relation: '和另一篇的关系', order: '先读哪篇', available: '站内已收录 {count} 章正文', latest: '最新一章：{title}', guideUpdated: '阅读说明更新于', start: '从正文开始', related: '读另一篇' },
     project: {
       details: '项目细节', scenario: '为什么做', experience: '怎么用', tradeoff: '开发笔记',
       updates: '更新记录', highlights: '功能亮点', approach: '制作方式', source: '查看源码', website: '官网',
@@ -37,7 +37,7 @@ export const messages = {
     home: { featured: 'Start here', featuredIntro: 'A tool I built, a short introduction and my first cultivation novel.', recent: 'Recent updates', allUpdates: 'Show all updates', fewerUpdates: 'Show less', recentIntro: 'New releases and changes to the site.', project: 'Project', post: 'Article', work: 'Fiction', current: 'Featured', viewProject: 'View project' },
     sparks: { empty: 'No sparks published yet.' },
     chapter: { directory: 'Back to contents', navigation: 'Chapter navigation', previous: 'Previous chapter', next: 'Next chapter' },
-    novel: { guide: 'Before you read', genre: 'Genre', relation: 'How the stories connect', order: 'Where to start', available: '{count} story chapters available', latest: 'Latest chapter', guideUpdated: 'Reading guide updated', start: 'Start the story', related: 'Read the other story' },
+    novel: { guide: 'Before you read', genre: 'Genre', relation: 'How the stories connect', order: 'Where to start', available: '{count} story chapters available', latest: 'Latest chapter · {title}', guideUpdated: 'Reading guide updated', start: 'Start the story', related: 'Read the other story' },
     project: {
       details: 'Project details', scenario: 'Why I built it', experience: 'How it works', tradeoff: 'Development notes',
       updates: 'Updates', highlights: 'Highlights', approach: 'How it was made', source: 'Source code', website: 'Website',
@@ -51,7 +51,7 @@ export const messages = {
       searchResults: 'No matching resources | {count} resource found | {count} resources found', belongsTo: 'Collection', empty: 'No resources in this collection yet', noCollections: 'No collections yet',
       notFound: 'Collection not found', notFoundText: 'The link may have changed. Explore the other collections instead.',
       types: { documentation: 'Documentation', tool: 'Tool', sample: 'Samples' },
-      languages: { zh: '中文', en: 'English' }, editions: { bedrock: 'Minecraft Bedrock Edition', java: 'Minecraft Java Edition' }
+      languages: { zh: 'Chinese', en: 'English' }, editions: { bedrock: 'Minecraft Bedrock Edition', java: 'Minecraft Java Edition' }
     },
     contact: { email: 'Email', qq: 'QQ', wechat: 'WeChat', xiaohongshu: 'Xiaohongshu', github: 'GitHub', gitee: 'Gitee', copy: 'Copy {label}' },
     music: { loading: 'The playlist is loading. Please wait.', empty: 'The playlist is empty.', listFailed: 'Could not load the playlist. Click the music button to retry.', playFailed: 'Playback failed. Click Play to retry.', blocked: 'The browser has not allowed playback. Click Play again.', resourceFailed: 'This audio could not be loaded. Retry or choose the next track.' },

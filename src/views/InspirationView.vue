@@ -32,7 +32,6 @@
       :show-close="false"
       width="min(960px, 94vw)"
       align-center
-      @close="invalidateContent"
     >
       <div v-if="selected" class="dialog-body">
         <button type="button" class="dialog-close" @click="dialogVisible = false" :title="t('msg.close')" :aria-label="t('msg.close')">
@@ -47,10 +46,10 @@
           <div v-if="contentLoading" class="dialog-content">
             <el-skeleton :rows="4" animated />
           </div>
-          <LoadError v-else-if="contentError" :error="contentError" @retry="loadContent(selected)" />
+          <LoadError v-else-if="contentError" :error="contentError" @retry="loadContent" />
           <template v-else>
-            <BodyNotice />
-            <div class="dialog-content md-body" lang="zh-CN" v-html="contentHtml"></div>
+            <BodyNotice v-if="bodyLang !== 'en'" />
+            <div class="dialog-content md-body" :lang="bodyLang" v-html="contentHtml"></div>
           </template>
         </div>
       </div>
@@ -65,8 +64,7 @@ import { useMountedContent } from '@/composables/useContent'
 import LoadError from '@/components/LoadError.vue'
 import { ref, computed } from 'vue'
 import { marked } from 'marked'
-import { fetchText } from '@/utils/content'
-import { useContent } from '@/composables/useContent'
+import { useLocalizedBody } from '@/composables/useLocalizedBody'
 import { localized, newestFirst, formatDate } from '@/utils/content-data.mjs'
 import BodyNotice from '@/components/BodyNotice.vue'
 const { t, locale } = useI18n()
@@ -75,11 +73,11 @@ const { data: inspirations, loading, error, load } = useMountedContent(() => fet
 const sortedInspirations = computed(() => newestFirst(inspirations.value, 'time'))
 const dialogVisible = ref(false)
 const selected = ref(null)
-const { data: contentHtml, loading: contentLoading, error: contentError, load: loadContent, invalidate: invalidateContent } = useContent(async item => marked.parse(await fetchText(item.md)), '')
+const { data: contentHtml, bodyLang, loading: contentLoading, error: contentError, load: loadContent } =
+  useLocalizedBody(() => dialogVisible.value ? selected.value : null, markdown => marked.parse(markdown))
 function openDialog(item) {
   selected.value = item
   dialogVisible.value = true
-  loadContent(item)
 }
 </script>
 

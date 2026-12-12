@@ -3,6 +3,10 @@
     "id": "first-spark",
     "date": "2026-11-23T23:37:00+08:00",
     "title": "TCP/IP 五层模型的简单说明",
-    "md": "/sparks/first-spark.md"
+    "md": "/sparks/first-spark.md",
+    "en": {
+      "title": "A quick guide to the five layers of TCP/IP",
+      "md": "/sparks/first-spark.en.md"
+    }
   }
 ]

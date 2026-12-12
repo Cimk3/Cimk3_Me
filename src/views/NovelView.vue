@@ -34,7 +34,7 @@
           <dt>{{ t('novel.order') }}</dt><dd>{{ guide.order }}</dd>
         </dl>
         <p class="reading-status">{{ t('novel.available', { count: storyChapters.length }) }}</p>
-        <p v-if="lastStory" class="reading-status">{{ t('novel.latest') }}：{{ chapterFor(lastStory).title }}</p>
+        <p v-if="lastStory" class="reading-status">{{ t('novel.latest', { title: chapterFor(lastStory).title }) }}</p>
         <p class="reading-updated">{{ t('novel.guideUpdated') }} {{ formatDate(guide.updated, locale) }}</p>
         <div class="reading-actions">
           <router-link :to="`/works/${novel.id}/${guide.startChapter}`">{{ t('novel.start') }}</router-link>

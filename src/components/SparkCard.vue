@@ -7,24 +7,29 @@
         <time :datetime="spark.date">{{ formatDate(spark.date, locale) }}</time>
       </div>
     </header>
-    <h2 v-if="spark.title" class="spark-title">{{ spark.title }}</h2>
+    <h2 v-if="current.title" class="spark-title">{{ current.title }}</h2>
     <el-skeleton v-if="loading" :rows="4" animated />
     <LoadError v-else-if="error" :error="error" @retry="load" />
-    <div v-else class="spark-body md-body" v-html="html"></div>
+    <template v-else>
+      <BodyNotice v-if="bodyLang !== 'en'" />
+      <div class="spark-body md-body" :lang="bodyLang" v-html="html"></div>
+    </template>
   </article>
 </template>
 
 <script setup>
 import { useI18n } from 'vue-i18n'
-import { fetchText } from '@/utils/content'
-import { formatDate } from '@/utils/content-data.mjs'
+import { computed } from 'vue'
+import BodyNotice from '@/components/BodyNotice.vue'
+import { formatDate, localized } from '@/utils/content-data.mjs'
 import { renderSpark } from '@/utils/sparks-markdown.mjs'
-import { useMountedContent } from '@/composables/useContent'
+import { useLocalizedBody } from '@/composables/useLocalizedBody'
 import LoadError from '@/components/LoadError.vue'
 
 const props = defineProps({ spark: { type: Object, required: true }, profile: { type: Object, required: true } })
 const { locale } = useI18n()
-const { data: html, loading, error, load } = useMountedContent(async () => renderSpark(await fetchText(props.spark.md)), '')
+const current = computed(() => localized(props.spark, locale.value))
+const { data: html, bodyLang, loading, error, load } = useLocalizedBody(() => props.spark, renderSpark)
 </script>
 
 <style scoped>

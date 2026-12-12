@@ -15,10 +15,10 @@
         <span>{{ t(`blog.categories.${postCategory(data.post)}`) }}</span>
         <time :datetime="data.post.date">{{ formatDate(data.post.date, locale) }}</time>
       </div>
-      <BodyNotice v-if="!translated" />
+      <BodyNotice v-if="bodyLang !== 'en'" />
       <el-skeleton v-if="bodyLoading" :rows="6" animated />
       <LoadError v-else-if="bodyError" :error="bodyError" @retry="loadBody" />
-      <article v-else class="md-body" :lang="translated ? 'en' : 'zh-CN'" v-html="html"></article>
+      <article v-else class="md-body" :lang="bodyLang" v-html="html"></article>
       <nav v-if="neighbours.length" class="related" :aria-label="t('blog.archive')">
         <router-link v-for="post in neighbours" :key="post.slug"
           :to="{ path: `/blog/${post.slug}`, query: route.query }">
@@ -30,14 +30,15 @@
 </template>
 
 <script setup>
-import { computed, watch } from 'vue'
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { marked } from 'marked'
-import { fetchJson, fetchText, ContentError } from '@/utils/content'
+import { fetchJson, ContentError } from '@/utils/content'
 import { filterPosts, postCategory, blogCategories, queryValue, postYear } from '@/utils/blog-data.mjs'
 import { localized, formatDate } from '@/utils/content-data.mjs'
-import { useContent, useMountedContent } from '@/composables/useContent'
+import { useLocalizedBody } from '@/composables/useLocalizedBody'
+import { useMountedContent } from '@/composables/useContent'
 import { usePageTitle } from '@/composables/usePageTitle'
 import LoadError from '@/components/LoadError.vue'
 import BodyNotice from '@/components/BodyNotice.vue'
@@ -51,16 +52,14 @@ const { data, loading, error, load } = useMountedContent(async () => {
   return { post, posts }
 })
 const current = computed(() => localized(data.value?.post, locale.value))
-const translated = computed(() => locale.value === 'en' && !!data.value?.post.en?.md)
-const { data: markdown, loading: bodyLoading, error: bodyError, load: loadBody } =
-  useContent(() => fetchText(current.value.md), '')
-watch(() => current.value.md, path => { if (path) loadBody() })
-const html = computed(() => {
-  const tokens = marked.lexer(markdown.value)
+const { data: html, bodyLang, loading: bodyLoading, error: bodyError, load: loadBody } =
+  useLocalizedBody(() => data.value?.post, renderPost)
+function renderPost(markdown) {
+  const tokens = marked.lexer(markdown)
   const first = tokens[0]
-  if (first?.type === 'heading' && first.depth === 1 && first.text === current.value.title) tokens.shift()
+  if (first?.type === 'heading' && first.depth === 1 && [data.value.post.title, data.value.post.en?.title].includes(first.text)) tokens.shift()
   return marked.parser(tokens)
-})
+}
 // Keep adjacent reading within the chosen archive filters.
 const neighbours = computed(() => {
   if (!data.value) return []

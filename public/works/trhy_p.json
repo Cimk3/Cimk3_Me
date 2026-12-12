@@ -8,7 +8,8 @@
       "id": "0-1",
       "title": "角色图相关",
       "en": {
-        "title": "Character Illustrations"
+        "title": "Character Illustrations",
+        "md": "/chapters/trhy_p/0-1.en.md"
       },
       "kind": "reference"
     },
@@ -16,7 +17,8 @@
       "id": "0-2",
       "title": "境界设定",
       "en": {
-        "title": "Cultivation Realms"
+        "title": "Cultivation Realms",
+        "md": "/chapters/trhy_p/0-2.en.md"
       },
       "kind": "reference"
     },
@@ -24,7 +26,8 @@
       "id": "1",
       "title": "第一章 大灾",
       "en": {
-        "title": "Chapter 1: Catastrophe"
+        "title": "Chapter 1: Catastrophe",
+        "md": "/chapters/trhy_p/1.en.md"
       },
       "kind": "story"
     },
@@ -32,7 +35,8 @@
       "id": "2",
       "title": "第二章 灭族",
       "en": {
-        "title": "Chapter 2: The Massacre"
+        "title": "Chapter 2: The Massacre",
+        "md": "/chapters/trhy_p/2.en.md"
       },
       "kind": "story"
     },
@@ -40,7 +44,8 @@
       "id": "3",
       "title": "第三章 最后的希望",
       "en": {
-        "title": "Chapter 3: The Last Hope"
+        "title": "Chapter 3: The Last Hope",
+        "md": "/chapters/trhy_p/3.en.md"
       },
       "kind": "story"
     },
@@ -48,7 +53,8 @@
       "id": "4",
       "title": "第四章 修仙传说",
       "en": {
-        "title": "Chapter 4: Legends of Cultivation"
+        "title": "Chapter 4: Legends of Cultivation",
+        "md": "/chapters/trhy_p/4.en.md"
       },
       "kind": "story"
     },
@@ -56,7 +62,8 @@
       "id": "5",
       "title": "第五章 客栈风波",
       "en": {
-        "title": "Chapter 5: Trouble at the Inn"
+        "title": "Chapter 5: Trouble at the Inn",
+        "md": "/chapters/trhy_p/5.en.md"
       },
       "kind": "story"
     },
@@ -64,7 +71,8 @@
       "id": "6",
       "title": "第六章 西北刀",
       "en": {
-        "title": "Chapter 6: The Northwestern Blade"
+        "title": "Chapter 6: The Northwestern Blade",
+        "md": "/chapters/trhy_p/6.en.md"
       },
       "kind": "story"
     },
@@ -72,7 +80,8 @@
       "id": "7",
       "title": "第七章 恩怨未了",
       "en": {
-        "title": "Chapter 7: Unfinished Grievances"
+        "title": "Chapter 7: Unfinished Grievances",
+        "md": "/chapters/trhy_p/7.en.md"
       },
       "kind": "story"
     }

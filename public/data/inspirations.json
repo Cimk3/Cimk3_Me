@@ -6,7 +6,8 @@
     "time": "2026-08-25",
     "md": "inspirations/1.md",
     "en": {
-      "title": "Planning a Resource Sharing Page"
+      "title": "Planning a Resource Sharing Page",
+      "md": "/inspirations/1.en.md"
     }
   },
   {
@@ -16,7 +17,8 @@
     "time": "2026-08-25",
     "md": "inspirations/2.md",
     "en": {
-      "title": "An Idea for a Cultivation Novel"
+      "title": "An Idea for a Cultivation Novel",
+      "md": "/inspirations/2.en.md"
     }
   },
   {
@@ -26,7 +28,8 @@
     "time": "2026-08-26",
     "md": "inspirations/3.md",
     "en": {
-      "title": "Ideas for the Resource Sharing Page"
+      "title": "Ideas for the Resource Sharing Page",
+      "md": "/inspirations/3.en.md"
     }
   },
   {
@@ -36,7 +39,8 @@
     "time": "2026-08-27",
     "md": "inspirations/4.md",
     "en": {
-      "title": "Thoughts on the Novel’s Relationships"
+      "title": "Thoughts on the Novel’s Relationships",
+      "md": "/inspirations/4.en.md"
     }
   }
 ]

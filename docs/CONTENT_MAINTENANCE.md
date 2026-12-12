@@ -20,7 +20,7 @@ npm run build
 | --- | --- | --- |
 | 首页资料 | `public/data/profile.json` | `zh/en` 中的标语与简介 |
 | 项目 | `public/data/projects.json` | `zh/en` 中的标题、简介、标签、亮点与可选制作方式 |
-| 文章 | `public/data/posts.json`、`public/blog/*.md` | 标题、摘要；正文保留中文 |
+| 文章 | `public/data/posts.json`、`public/blog/*.md` | 标题、摘要和中文正文，英文正文可选 |
 | 灵感 | `public/data/inspirations.json`、`public/inspirations/*.md` | 标题；正文保留中文 |
 | 作品 | `public/data/works.json`、`public/works/*.json` | 标题、简介与章节目录；正文保留中文 |
 | 小说正文 | `public/chapters/<作品ID>/<章节ID>.md` | 保留中文 |
@@ -40,7 +40,7 @@ npm run build
 }
 ```
 
-缺少英文时，页面按字段回退中文；检查命令会报告缺译，发布前应补齐。英文界面会提示正文为中文，并为中文正文设置独立语言标记。
+缺少英文时，页面按字段回退中文；检查命令会报告缺译，发布前应补齐。文章的 `md` 指向中文正文。需要双语正文时，在 `en` 中补充 `md`，例如 `/blog/site-redesign.en.md`。切换语言时按需加载对应文件。未提供英文正文的文章在英文界面仍显示中文提示。
 
 ## 项目卡片
 
@@ -96,7 +96,7 @@ npm run build
 
 ## 首页、项目案例与阅读说明
 
-- `public/data/home.json`：`featured` 保存三个推荐入口，以 `kind`（`project/post/work`）与 `refId` 引用现有清单；`reason` 与 `en.reason` 是推荐理由。`updates` 保存最近的真实事项，字段为 `id/date/title/description/to/en`，首页按日期倒序显示最多三条。
+- `public/data/home.json`：`featured` 保存三个推荐入口，以 `kind`（`project/post/work`）与 `refId` 引用现有清单；`reason` 与 `en.reason` 是推荐理由。`updates` 保存最近的真实事项，字段为 `id/date/title/description/to/en`，首页按日期倒序默认显示三条，可展开全部。项目动态用 `/project?project=<项目 ID>` 直达对应卡片。方寸街区继续使用 `food-and-table`，保留旧链接和专题引用。
 - 项目的 `zh/en.caseStudy` 包含 `scenario`（需求或场景）、`experience`（实际用法）、`tradeoff`（一次调整或取舍）。内容要简短，依据个人说明、项目 README 或更新记录，不虚构经历。
 - 作品详情的 `readingGuide` 包含 `genre/relation/order` 及相同的 `en` 字段；`startChapter` 为正文入口，`relatedWorkId` 为关联作品，`updated` 仅表示阅读说明的整理日期。
 - 章节 `kind` 使用 `story` 或 `reference`；正文数量与末章根据目录生成。没有可靠的章节发布时间时，不用说明整理日期冒充小说更新日期。
@@ -104,7 +104,7 @@ npm run build
 
 ## 本轮案例资料依据
 
-墨记的动机来自作者本次说明；功能参考墨记本地 README，长说明滚动与应用内更新参考墨记官网的版本记录。Moji-Web 的使用方式与浏览器提醒限制参考其 README。方寸食光的动机来自作者说明，内容与大型摆件调整参考 [项目介绍](https://github.com/Cimk3/A-Bite-of-Time/blob/main/README.md) 和 [发布记录](https://github.com/Cimk3/A-Bite-of-Time/releases)。案例不把发布记录中的待实机复验项目写成已通过验收。
+墨记的动机来自作者本次说明；功能参考墨记本地 README，长说明滚动与应用内更新参考墨记官网的版本记录。Moji-Web 的使用方式与浏览器提醒限制参考其 README。方寸街区的动机来自作者说明，内容与大型摆件调整参考 [项目介绍](https://github.com/Cimk3/A-Bite-of-Time/blob/main/README.md) 和 [发布记录](https://github.com/Cimk3/A-Bite-of-Time/releases)。案例不把发布记录中的待实机复验项目写成已通过验收。
 
 ## 资源合集
 

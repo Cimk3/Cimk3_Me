@@ -24,6 +24,15 @@ async function fixture(t) {
   return { root, write, post, check: () => validateContent(root) }
 }
 
+test('optional English article bodies must point to a local Markdown file', async t => {
+  const f = await fixture(t)
+  f.post.en.md = '/blog/hello.en.md'
+  await f.write('data/posts.json', [f.post])
+  assert.match((await f.check()).errors.join('\n'), /hello\.en\.md/)
+  await f.write('blog/hello.en.md', 'English text')
+  assert.deepEqual((await f.check()).errors, [])
+})
+
 test('valid static content and external Markdown links pass', async t => {
   const f = await fixture(t)
   await f.write('blog/hello.md', '[external](https://example.com/a.png)\n![image](/images/avatar.png)')
@@ -146,6 +155,20 @@ test('home references are checked against actual content and update routes', asy
   const errors = (await f.check()).errors.join('\n')
   assert.match(errors, /推荐入口不存在/)
   assert.match(errors, /近况入口不存在/)
+})
+
+test('home updates accept only existing project deep links', async t => {
+  const f = await fixture(t)
+  const zh = { title: '项目', description: '说明', tags: ['Qt'], highlights: ['示例'] }
+  const en = { title: 'Project', description: 'Details', tags: ['Qt'], highlights: ['Demo'] }
+  await f.write('data/projects.json', [{ id: 'food-and-table', zh, en, links: [{ kind: 'source', href: 'https://example.com/' }] }])
+  const update = { id: 'rename', date: '2026-11-28', title: '更名', description: '说明', en }
+  const checkLink = async id => {
+    await f.write('data/home.json', { featured: [], updates: [{ ...update, to: `/project?project=${id}` }] })
+    return (await f.check()).errors
+  }
+  assert.deepEqual(await checkLink('food-and-table'), [])
+  assert.match((await checkLink('missing')).join('\n'), /近况入口不存在/)
 })
 
 test('reading guide must point to a real story chapter and another work', async t => {

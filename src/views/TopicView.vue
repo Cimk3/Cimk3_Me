@@ -7,7 +7,7 @@
       <header class="catalog-header"><h1>{{ current.title }}</h1><p class="catalog-summary">{{ current.description }}</p></header>
       <el-empty v-if="!entries.length" :description="t('msg.empty')" />
       <ol class="topic-entries">
-        <li v-for="entry in entries" :key="`${entry.kind}/${entry.id || entry.slug}`">
+        <li v-reveal v-for="entry in entries" :key="`${entry.kind}/${entry.id || entry.slug}`">
           <span class="entry-kind">{{ t(`blog.kinds.${entry.kind}`) }}</span>
           <router-link :to="entry.kind === 'post' ? { path: entry.to, query: route.query } : entry.to"><h2>{{ localized(entry, locale).title }}</h2></router-link>
           <p class="catalog-summary">{{ localized(entry, locale).summary || localized(entry, locale).description }}</p>

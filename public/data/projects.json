@@ -3,7 +3,7 @@
     "id": "operation-iron-rain",
     "zh": {
       "title": "代号：铁雨",
-      "description": "一款可以在浏览器里玩的第一人称 PvE 射击游戏。两关分别设在雨夜林地和地下设施。",
+      "description": "一款在浏览器里玩的第一人称 PvE 射击游戏。两关分别设在雨夜的林地和地下设施里。",
       "tags": ["TypeScript", "Three.js", "Web Audio API"],
       "highlights": [
         "场景、模型和音效由程序生成",
@@ -12,7 +12,7 @@
     },
     "en": {
       "title": "Operation // Iron Rain",
-      "description": "A first-person PvE shooter playable in the browser, with levels set in rainy woodland and an underground facility.",
+      "description": "A first-person PvE shooter you can play in your browser. The two levels take you through a forest on a rainy night and an underground facility.",
       "tags": ["TypeScript", "Three.js", "Web Audio API"],
       "highlights": [
         "Procedurally generated environments, models, and sound",
@@ -27,7 +27,7 @@
   {
     "zh": {
       "title": "墨记",
-      "description": "把随手记下的内容和待办放在一起，默认保存在手机本地。",
+      "description": "随手记点东西，顺便列个待办。笔记和待办默认都存在手机里。",
       "tags": [
         "Kotlin",
         "JavaScript",
@@ -40,14 +40,14 @@
       ],
       "approach": "借助 AI 制作。",
       "caseStudy": {
-        "scenario": "想做一个纯净无广告、打开就能快速记录的笔记和待办软件。",
-        "experience": "把笔记、待办和备份放在一起，默认在手机本地保存，也保留 Markdown 预览。",
-        "tradeoff": "更新中补过长说明显示不全等细节，也增加了应用内更新，尽量让功能增加后依然好用。"
+        "scenario": "我想要一个打开就能记、没有广告的笔记应用，最好还能列待办。",
+        "experience": "笔记和待办默认存在本机，可以一起备份。写 Markdown 时能直接看排版。",
+        "tradeoff": "以前说明一长，后半截就看不到了。我改了显示方式，后来还加了应用内更新。"
       }
     },
     "en": {
       "title": "Moji-Notes",
-      "description": "Notes and to-dos together, saved locally on your phone by default.",
+      "description": "A place for quick notes and to-do lists. Both stay on your phone by default.",
       "tags": [
         "Kotlin",
         "JavaScript",
@@ -60,9 +60,9 @@
       ],
       "approach": "Created with AI assistance.",
       "caseStudy": {
-        "scenario": "To make a clean, ad-free app for quick notes and to-dos.",
-        "experience": "Notes, tasks, and backups in one place, with local storage and Markdown preview.",
-        "tradeoff": "Updates addressed clipped long descriptions and added in-app updating, keeping growing features easy to use."
+        "scenario": "I wanted an ad-free app where I could jot things down and keep a to-do list.",
+        "experience": "Notes and tasks stay on the phone by default. You can back them up together and preview Markdown as you write.",
+        "tradeoff": "Long descriptions used to get cut off. I fixed that and added a way to update the app without leaving it."
       }
     },
     "links": [
@@ -80,7 +80,7 @@
   {
     "zh": {
       "title": "Moji-Web",
-      "description": "把墨记的记录习惯带到浏览器，让电脑和手机屏幕各有合适的布局。",
+      "description": "墨记的网页版。电脑上能边写边看预览，手机上也能用。",
       "tags": [
         "Vue3",
         "TypeScript",
@@ -92,14 +92,14 @@
         "备份格式与安卓端一致，可导出与导入"
       ],
       "caseStudy": {
-        "scenario": "在电脑上写较长的笔记，同时查看排版；换到窄屏时，列表和导航会重新排列。",
-        "experience": "保留笔记与待办的组织方式，界面按浏览器屏幕调整，而不是直接照搬手机页面。",
-        "tradeoff": "浏览器提醒依赖页面保持打开；页面关闭后的提醒能力与安卓端不同。"
+        "scenario": "写长笔记时，我想在电脑上边写边看排版。",
+        "experience": "笔记和待办的用法跟手机端一样。屏幕变窄时，导航和列表会换个位置。",
+        "tradeoff": "网页版的提醒有个限制，关掉页面就收不到了。这点和安卓版不同。"
       }
     },
     "en": {
       "title": "Moji-Web",
-      "description": "Moji-Notes in your browser, with layouts that fit both desktop and phone screens.",
+      "description": "The web version of Moji-Notes. Write and preview side by side on a computer, or take notes on your phone.",
       "tags": [
         "Vue3",
         "TypeScript",
@@ -111,9 +111,9 @@
         "Backup files compatible with the Android app"
       ],
       "caseStudy": {
-        "scenario": "Write a longer note on a computer with a live preview, then use the same organization on a narrow screen.",
-        "experience": "Keep the note and task workflow while adapting the interface to the browser’s available space.",
-        "tradeoff": "Browser reminders require the page to stay open; closed-page reminders differ from the Android app."
+        "scenario": "When I write longer notes on a computer, I like to see how the formatting looks as I type.",
+        "experience": "Notes and tasks work much as they do in the phone app. The navigation and lists move to fit narrower screens.",
+        "tradeoff": "Unlike the Android app, the web version can only send reminders while the page is open."
       }
     },
     "id": "moji-web",
@@ -157,30 +157,32 @@
   },
   {
     "zh": {
-      "title": "壮锦介绍网站Demo",
-      "description": "融合了壮锦元素，同时采用现代化前端设计风格",
+      "title": "壮锦｜广西传统织锦",
+      "description": "我重做了以前的壮锦介绍页。除了看花纹，还能看看一根根彩线怎么织成锦，织好的锦又能做成什么。",
       "tags": [
         "HTML",
         "CSS",
         "JavaScript"
       ],
       "highlights": [
-        "介绍壮锦文化的网页演示"
+        "从选纱、染线到上机织造，逐步介绍壮锦的织法",
+        "展示挂毯、围巾、手提包、桌旗、靠垫和装饰画六种用法"
       ],
-      "approach": "借助 AI 制作的 HTML 演示。"
+      "approach": "用 HTML、CSS 和 JavaScript 做的静态网页，制作时用到了 AI。"
     },
     "en": {
-      "title": "Zhuang Brocade Intro Site Demo",
-      "description": "It incorporates Zhuang brocade elements while adopting a modern front-end design style.",
+      "title": "Zhuang Brocade of Guangxi",
+      "description": "I rebuilt my page about Zhuang brocade. It shows how weavers turn colored threads into patterns and how the finished cloth is used.",
       "tags": [
         "HTML",
         "CSS",
         "JavaScript"
       ],
       "highlights": [
-        "A web demo introducing Zhuang brocade"
+        "Follow the weaving process from choosing and dyeing yarn to working the loom",
+        "See the patterns on wall hangings, scarves, bags, table runners, cushions and framed pieces"
       ],
-      "approach": "An early HTML demo created with AI assistance."
+      "approach": "A static site built with HTML, CSS and JavaScript, with help from AI."
     },
     "id": "zhuang-brocade",
     "links": [
@@ -193,7 +195,7 @@
   {
     "zh": {
       "title": "PlaneWar-Qt",
-      "description": "用Qt实现的一个简单的飞机大战小游戏",
+      "description": "用 Qt 写的飞机大战小游戏。",
       "tags": [
         "Qt",
         "C++"
@@ -204,7 +206,7 @@
     },
     "en": {
       "title": "PlaneWar-Qt",
-      "description": "A simple airplane battle game implemented in Qt",
+      "description": "A small arcade game I made with Qt.",
       "tags": [
         "Qt",
         "C++"
@@ -223,35 +225,37 @@
   },
   {
     "zh": {
-      "title": "方寸食光",
-      "description": "为我的世界基岩版增添料理、餐具与场景摆件，让搭建的空间更有生活气息。",
+      "title": "方寸街区",
+      "description": "给《我的世界》基岩版创造模式做的装饰附加包。小到餐桌上的一笼饺子，大到超市的冷柜、机场的自助值机终端，都能摆进自己的街区。",
       "tags": [
         "TypeScript"
       ],
       "highlights": [
-        "料理、餐具以及医疗、家居等多类场景摆件",
-        "在创造模式中摆放和收回，丰富场景搭建"
+        "料理和餐具之外，还有便利店、邮局、医院、学校和机场等场景的摆件",
+        "在创造模式里摆放和收回物件。航班屏和自助值机终端只作展示",
+        "1.2.0 新增 19 件摆件，包括购物车、电子黑板、行李手推车和蒸笼"
       ],
       "caseStudy": {
-        "scenario": "想丰富我的世界的游戏内容，给自己搭建的场景增加更多可摆放的细节。",
-        "experience": "从料理、餐具扩展到医疗和家居设备，把不同主题的摆件放进同一个附加包。",
-        "tradeoff": "大型摆件要兼顾显示、占地和收回操作。更新记录中持续调整这些细节，同时保留旧存档规则。"
+        "scenario": "最早我想给餐桌摆上饭菜和碗筷。后来又做了家具和医疗设备，能布置的地方也从餐厅拓展到了家里和医院。",
+        "experience": "做超市可以摆货架、冷柜和自助收银机。做机场可以挂上航班屏，旁边再放几辆行李车。",
+        "tradeoff": "摆件做大了，就要考虑它占几格、靠哪面墙、怎么收回来。比如黑板要留出连续三格背墙，航班屏只要两格。改这些规则时也得照顾旧存档。"
       }
     },
     "en": {
-      "title": "Food & Table",
-      "description": "Food, tableware, and decorative props that bring more everyday detail to Minecraft Bedrock builds.",
+      "title": "Fangcun District",
+      "description": "A Creative mode decoration add-on for Minecraft Bedrock. Furnish a neighborhood with everything from a steamer of dumplings to supermarket freezers and airport check-in kiosks.",
       "tags": [
         "TypeScript"
       ],
       "highlights": [
-        "Food, tableware, medical equipment, and home props",
-        "Place and collect decorations in Creative mode"
+        "Food and tableware, plus props for shops, post offices, hospitals, schools and airports",
+        "Place and pick up props in Creative mode. Flight boards and check-in kiosks are for display only.",
+        "Version 1.2.0 adds 19 props, including shopping carts, digital blackboards, luggage carts and steamers."
       ],
       "caseStudy": {
-        "scenario": "To enrich Minecraft with more placeable details for the scenes I build.",
-        "experience": "A single add-on that grows from food and tableware into medical, home, and other themed props.",
-        "tradeoff": "Large props must balance appearance, occupied space, and collection controls. Updates refine these details while preserving existing save rules."
+        "scenario": "I started with dishes and tableware. Then I wanted to furnish the other buildings on my street, too.",
+        "experience": "A supermarket can have shelves, freezers and self-checkout machines. At the airport, hang a flight board above a row of luggage carts.",
+        "tradeoff": "I had to account for wall space, placement and pickup without breaking older saves. A blackboard needs three adjacent wall blocks, for example, while a flight board needs two."
       }
     },
     "id": "food-and-table",

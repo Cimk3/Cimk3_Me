@@ -1,63 +1,69 @@
 <template>
-    <div class="layout" @keydown.esc="menuOpen = false">
-        <!-- 移动端菜单按钮 + 遮罩 -->
-        <button type="button" class="menu-btn" :class="{ open: menuOpen }" :aria-label="t(menuOpen ? 'tooltip.closeMenu' : 'tooltip.menu')" :aria-expanded="menuOpen" aria-controls="site-sidebar" @click="menuOpen = !menuOpen">
-            <el-icon :size="20">
-                <Icon :icon="menuOpen ? 'mdi:close' : 'mdi:menu'" />
-            </el-icon>
-        </button>
-        <div class="sidebar-mask" v-if="menuOpen" @click="menuOpen = false"></div>
-        <!-- 左侧导航栏 -->
-        <aside id="site-sidebar" class="sidebar" :class="{ 'has-bg': showBg, 'menu-open': menuOpen }"
-            :style="showBg ? sidebarBgStyle : ''">
-            <div class="logo">
-                <img class="logo-avatar" src="/images/LayoutHead.png" alt="Cimk3" />
-            </div>
-            <el-menu :default-active="activeMenu" :default-openeds="['inspiration-group']" class="sidebar-menu" router background-color="transparent" @select="menuOpen = false">
+    <div class="layout" @keydown.esc="dismiss">
+        <header class="masthead" :style="showBg ? headerBgStyle : null">
+          <div class="masthead-inner">
+            <router-link to="/" class="logo" @click="navigateHome">
+                <img class="logo-avatar" src="/images/layout-head-small.webp" alt="" width="44" height="44" />
+                Cimk3
+            </router-link>
+            <button type="button" class="menu-btn tool" ref="menuButton"
+                :aria-label="t(menuOpen ? 'tooltip.closeMenu' : 'tooltip.menu')" :aria-expanded="menuOpen"
+                aria-controls="site-sidebar" @click="menuOpen = !menuOpen">
+                <el-icon :size="22"><Close v-if="menuOpen" /><Expand v-else /></el-icon>
+            </button>
+            <div v-if="menuOpen" class="sidebar-mask" @click="dismiss"></div>
+            <nav id="site-sidebar" :class="{ 'menu-open': menuOpen }">
                 <template v-for="item in menus" :key="item.path">
-                    <el-sub-menu v-if="item.path === '/inspiration'" index="inspiration-group">
-                        <template #title>
-                            <el-icon><Star /></el-icon>
-                            <span>{{ item.name }}</span>
-                        </template>
-                        <el-menu-item index="/inspiration">
-                            <el-icon><Picture /></el-icon>
-                            <span>{{ t('menu.inspirationGallery') }}</span>
-                        </el-menu-item>
-                        <el-menu-item index="/sparks">
-                            <el-icon><Icon :icon="sparkIcon" /></el-icon>
-                            <span>{{ t('menu.sparks') }}</span>
-                        </el-menu-item>
-                    </el-sub-menu>
-                    <el-menu-item v-else :index="item.path">
-                        <el-icon><component :is="item.icon" /></el-icon>
-                        <span>{{ item.name }}</span>
-                    </el-menu-item>
+                    <div v-if="item.path === '/inspiration'" class="group" :ref="el => group = el">
+                        <button type="button" class="nav-link group-toggle" :class="{ active: ['/inspiration','/sparks'].includes(activeMenu) }"
+                            :ref="el => groupButton = el" :aria-expanded="groupOpen" aria-controls="ideas"
+                            @click="groupOpen = !groupOpen">
+                            {{ item.name }} <el-icon><ArrowDown /></el-icon>
+                        </button>
+                        <span class="group-label">{{ item.name }}</span>
+                        <div id="ideas" :class="{ expanded: groupOpen }">
+                            <router-link to="/inspiration" @click="closeMenus">
+                                <el-icon><Picture /></el-icon>{{ t('menu.inspirationGallery') }}
+                            </router-link>
+                            <router-link to="/sparks" @click="closeMenus">
+                                <el-icon><Star /></el-icon>{{ t('menu.sparks') }}
+                            </router-link>
+                        </div>
+                    </div>
+                    <router-link v-else :to="item.path" class="nav-link" :class="{ active: activeMenu === item.path }" @click="item.path === '/' ? navigateHome() : closeMenus()">
+                        <el-icon class="nav-icon"><component :is="item.icon" /></el-icon>{{ item.name }}
+                    </router-link>
                 </template>
-            </el-menu>
-            <div class="sidebar-footer">
-                <button type="button" class="footer-btn music-control" :class="{ playing }" @click="togglePlay"
+            </nav>
+            <div class="tools">
+                <button type="button" class="tool music-control" :class="{ playing }" @click="togglePlay"
                     :title="t(playPending ? 'msg.loading' : playing ? 'tooltip.pause' : 'tooltip.play')"
                     :aria-label="t(playPending ? 'msg.loading' : playing ? 'tooltip.pause' : 'tooltip.play')"
                     :aria-pressed="playing" :aria-busy="playPending">
-                    <el-icon :size="18"><Icon :icon="playing ? 'fluent:music-note-1-20-filled' : 'fluent:music-note-off-1-20-filled'" /></el-icon>
+                    <el-icon :size="18"><VideoPause v-if="playing" /><Headset v-else /></el-icon>
                 </button>
-                <button type="button" class="footer-btn music-next" @click="nextTrack" :title="t('tooltip.next')" :aria-label="t('tooltip.next')">
-                    <el-icon :size="18"><Icon icon="fluent:arrow-next-20-filled" /></el-icon>
+                <button type="button" class="tool music-next" @click="nextTrack" :title="t('tooltip.next')" :aria-label="t('tooltip.next')">
+                    <el-icon :size="18"><DArrowRight /></el-icon>
                 </button>
-                <button type="button" class="footer-btn bg-toggle" :class="{ active: showBg }" @click="toggleBg" :title="t('tooltip.background')" :aria-label="t('tooltip.background')" :aria-pressed="showBg">
-                    <el-icon :size="18"><Icon icon="akar-icons:image" /></el-icon>
+                <button type="button" class="tool bg-toggle" :class="{ active: showBg }" @click="toggleBg" :title="t('tooltip.background')" :aria-label="t('tooltip.background')" :aria-pressed="showBg">
+                    <el-icon :size="18"><Picture /></el-icon>
                 </button>
-                <button type="button" class="footer-btn theme-toggle" @click="toggleTheme" :title="t('tooltip.theme')" :aria-label="t('tooltip.theme')" :aria-pressed="isDark">
+                <button type="button" class="tool accent-toggle" @click="toggleAccent"
+                    :title="accentLabel" :aria-label="accentLabel">
+                    <span v-for="color in ['blue', 'pink']" :key="color" class="swatch" :class="color" aria-hidden="true">
+                        <el-icon v-if="accent === color" :size="12"><Check /></el-icon>
+                    </span>
+                </button>
+                <button type="button" class="tool theme-toggle" @click="toggleTheme" :title="t('tooltip.theme')" :aria-label="t('tooltip.theme')" :aria-pressed="isDark">
                     <el-icon :size="18"><Moon v-if="isDark" /><Sunny v-else /></el-icon>
                 </button>
-                <button type="button" class="footer-btn lang-toggle" @click="toggleLocale" :title="t('tooltip.lang')" :aria-label="t('tooltip.lang')">
-                    <el-icon :size="18"><Icon :icon="locale === 'zh' ? 'icon-park-outline:english' : 'icon-park-outline:chinese'" /></el-icon>
+                <button type="button" class="tool lang-toggle" @click="toggleLocale" :title="t('tooltip.lang')" :aria-label="t('tooltip.lang')">
+                    {{ locale === 'zh' ? 'EN' : '中' }}
                 </button>
             </div>
-        </aside>
-        <!-- 右侧内容 -->
-        <main ref="contentEl" class="content" :style="showBg ? contentBgStyle : ''">
+          </div>
+        </header>
+        <main ref="contentEl" class="content" :inert="menuOpen" tabindex="-1" :style="showBg ? contentBgStyle : null">
             <router-view v-slot="{ Component }">
                 <transition name="fade-slide" mode="out-in">
                     <component :is="Component" :key="$route.path" />
@@ -71,9 +77,9 @@
 
 <script setup>
 import { useRoute } from 'vue-router'
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Picture } from '@element-plus/icons-vue'
+import { Check, Picture, ArrowDown, Headset, VideoPause, DArrowRight, Expand } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import { useMusic } from '@/composables/useMusic'
 import { showBg } from '@/store/ui'
@@ -85,12 +91,6 @@ const contentEl = ref(null)
 const { playing, playPending, currentSrc, togglePlay, nextTrack, onAudioError } = useMusic(audioEl)
 function saveSetting(key, value) {
     try { localStorage.setItem(key, value) } catch { ElMessage.warning(t('msg.saveFailed')) }
-}
-
-// Inline icon data keeps the sparkle available without an external icon request.
-const sparkIcon = {
-    width: 24, height: 24,
-    body: '<path fill="currentColor" d="m14 3 2.5 6.5L23 12l-6.5 2.5L14 21l-2.5-6.5L5 12l6.5-2.5L14 3ZM4 2l1.1 2.9L8 6 5.1 7.1 4 10 2.9 7.1 0 6l2.9-1.1L4 2ZM4 16l.8 2.2L7 19l-2.2.8L4 22l-.8-2.2L1 19l2.2-.8L4 16Z"/>'
 }
 
 const menus = computed(() => [
@@ -118,37 +118,81 @@ const activeMenu = computed(() => {
 
 // 移动端菜单开关，切换路由后自动收起
 const menuOpen = ref(false)
-watch(() => route.path, () => {
+const groupOpen = ref(false)
+const menuButton = ref(null)
+const groupButton = ref(null)
+const group = ref(null)
+function closeMenus() {
     menuOpen.value = false
+    groupOpen.value = false
+}
+function navigateHome() {
+    closeMenus()
+    if (route.path === '/') contentEl.value.scrollTop = 0
+}
+function dismiss() {
+    if (menuOpen.value) menuButton.value.focus()
+    else if (groupOpen.value) groupButton.value.focus()
+    closeMenus()
+}
+function closeOutside(event) {
+    if (!group.value?.contains(event.target)) groupOpen.value = false
+}
+const narrow = window.matchMedia('(max-width: 1000px)')
+onMounted(() => {
+    narrow.addEventListener('change', closeMenus)
+    document.addEventListener('pointerdown', closeOutside)
+    document.addEventListener('focusin', closeOutside)
+})
+onUnmounted(() => {
+    finishThemeSwitch()
+    narrow.removeEventListener('change', closeMenus)
+    document.removeEventListener('pointerdown', closeOutside)
+    document.removeEventListener('focusin', closeOutside)
+})
+watch(() => route.path, () => {
+    closeMenus()
     if (contentEl.value) contentEl.value.scrollTop = 0
 })
 
-let savedTheme
-try { savedTheme = localStorage.getItem('theme') } catch { /* Storage may be unavailable. */ }
-const isDark = ref(savedTheme === 'dark')
-const applyTheme = () => {
-    document.documentElement.classList.toggle('dark', isDark.value)
+function readSetting(key) {
+    try { return localStorage.getItem(key) } catch { return null }
 }
-applyTheme()
-const toggleTheme = () => {
+
+const accent = ref(readSetting('accent') === 'pink' ? 'pink' : 'blue')
+const nextAccent = computed(() => accent.value === 'blue' ? 'pink' : 'blue')
+const accentLabel = computed(() => t('tooltip.' + nextAccent.value))
+watch(accent, color => { document.documentElement.dataset.accent = color }, { immediate: true })
+function toggleAccent() {
+    accent.value = nextAccent.value
+    saveSetting('accent', accent.value)
+}
+
+const isDark = ref(readSetting('theme') === 'dark')
+const root = document.documentElement
+root.classList.toggle('dark', isDark.value)
+
+let themeFrame
+function finishThemeSwitch() {
+    cancelAnimationFrame(themeFrame)
+    root.classList.remove('switching-theme')
+}
+function toggleTheme() {
+    // Keep the new palette together for one paint, even on rapid clicks.
+    cancelAnimationFrame(themeFrame)
+    root.classList.add('switching-theme')
     isDark.value = !isDark.value
-    applyTheme()
+    root.classList.toggle('dark', isDark.value)
+    themeFrame = requestAnimationFrame(() => {
+        themeFrame = requestAnimationFrame(finishThemeSwitch)
+    })
     saveSetting('theme', isDark.value ? 'dark' : 'light')
 }
 
-// 背景开关：主页卡片 mp4 背景 + 侧边栏背景图
-const toggleBg = () => {
-    showBg.value = !showBg.value
+const toggleBg = () => { showBg.value = !showBg.value }
+const headerBgStyle = {
+    backgroundImage: 'linear-gradient(var(--sidebar-overlay), var(--sidebar-overlay)), url("/images/leftbgp.jpg")'
 }
-
-// 侧边栏背景图样式（内联样式，避免 css-loader 处理 url() 报错）
-const sidebarBgStyle = {
-    backgroundImage: 'url("/images/leftbgp.jpg")',
-    backgroundSize: 'cover',
-    backgroundPosition: 'center'
-}
-
-// 右侧内容区背景图样式（内联样式 + 遮罩渐变，保证内容可读；避免 css-loader 处理 url() 报错）
 const contentBgStyle = {
     backgroundImage:
         'linear-gradient(var(--content-overlay), var(--content-overlay)), url("/images/rightbgp.jpg")',
@@ -158,199 +202,160 @@ const contentBgStyle = {
 </script>
 
 <style scoped>
-.logo-avatar {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--border-color);
-    box-sizing: border-box;
+.layout { display: flex; flex-direction: column; height: 100vh; height: 100dvh; --bar: 76px; }
+.masthead {
+    position: relative;
+    z-index: 10;
+    background: var(--content-bg) center / cover;
+    border-bottom: 1px solid var(--border-color);
 }
-
-.sidebar-footer {
-    flex-shrink: 0;
+.masthead-inner {
+    height: var(--bar);
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 4px;
-    padding: 12px 8px;
+    justify-content: space-between;
+    width: var(--frame);
+    margin: auto;
 }
-
-.sidebar-menu {
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -.05em;
+    font: 750 24px/1 "Segoe UI", sans-serif;
+}
+.logo-avatar { border-radius: 50%; object-fit: cover; transform: scale(1.18); }
+a, button { color: inherit; text-decoration: none; font: inherit; }
+button { background: transparent; border: 0; cursor: pointer; }
+nav, .tools, .tool, .nav-link, #ideas a { display: flex; align-items: center; }
+nav { gap: clamp(22px, 2.45vw, 40px); font-size: 15px; }
+.nav-link {
+    position: relative;
+    gap: 6px;
+    min-height: 44px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color .2s;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--link-color);
+    transform: scaleX(0);
+    transition: transform .32s var(--ease);
+}
+.nav-link.active::after, .nav-link:hover::after { transform: scaleX(1); }
+.nav-link.active { font-weight: 650; }
+.nav-link:hover, .active, .playing, #ideas .router-link-active { color: var(--link-color); }
+.group { position: relative; }
+.group-toggle .el-icon { font-size: 12px; transition: transform .3s; }
+.group-toggle[aria-expanded="true"] .el-icon { transform: rotate(180deg); }
+#ideas {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: -18px;
+    background: var(--content-bg);
+    border-radius: 14px;
+    box-shadow: 0 12px 40px #10204016;
+    border: 1px solid var(--border-color);
+    padding: 6px;
+    min-width: 158px;
+}
+#ideas.expanded { display: grid; animation: unfold .28s var(--ease); }
+@keyframes unfold { from { opacity: 0; transform: translateY(-6px); } }
+#ideas a { gap: 12px; padding: 12px; border-radius: 9px; }
+.tools { gap: 2px; }
+.tool {
+    width: 38px;
+    height: 38px;
+    justify-content: center;
+    border-radius: 50%;
+    transition: color .2s, background-color .2s, transform .25s;
+}
+.tool:hover, #ideas a:hover { color: var(--link-color); background: var(--bg-color); }
+.tool:active { transform: scale(.92); }
+.music-control.playing { background: var(--accent-wash); }
+.swatch {
+    display: grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    color: white;
+    transition: transform .22s var(--ease);
+}
+.swatch.blue { background: var(--blue); }
+.swatch.pink { background: var(--pink); margin-left: -6px; }
+.swatch:empty { transform: scale(.72); }
+.swatch:not(:empty) { z-index: 1; box-shadow: 0 0 0 1.5px var(--content-bg); }
+.lang-toggle { font: 650 14px/1 "Segoe UI", sans-serif; }
+.bg-toggle { margin-left: 15px; position: relative; }
+.bg-toggle::before { content: ''; position: absolute; left: -9px; height: 16px; border-left: 1px solid var(--border-color); }
+.menu-btn, .nav-icon, .group-label { display: none; }
+.content {
+    flex: 1;
     min-height: 0;
     overflow-y: auto;
-    padding: 10px 12px;
-}
-
-.sidebar-menu :deep(.el-sub-menu__title) {
-    height: 52px;
-    margin-bottom: 4px;
-    padding-left: 16px !important;
-    border-radius: 10px;
-    color: var(--text-color);
-    font-size: 16px;
-}
-
-.sidebar-menu :deep(.el-sub-menu__title:hover) { background: var(--el-color-primary-light-9); }
-.sidebar-menu :deep(.el-sub-menu.is-active > .el-sub-menu__title) { color: var(--link-color); }
-.sidebar-menu :deep(.el-sub-menu .el-menu) { background: transparent; }
-.sidebar-menu :deep(.el-sub-menu .el-menu-item) { min-width: 0; padding-left: 32px !important; }
-
-.sidebar-menu :deep(.el-menu-item) {
-    position: relative;
-    height: 52px;
-    margin-bottom: 4px;
-    padding: 0 16px !important;
-    border-radius: 10px;
-    color: var(--text-color);
-    font-size: 16px;
-}
-
-.sidebar-menu :deep(.el-menu-item:hover) {
-    background: var(--el-color-primary-light-9);
-}
-
-.sidebar-menu :deep(.el-menu-item.is-active) {
-    color: var(--link-color);
-    background: var(--el-color-primary-light-9);
-    font-weight: 600;
-}
-
-.sidebar-menu :deep(.el-menu-item.is-active::before) {
-    content: '';
-    position: absolute;
-    inset: 8px auto 8px 0;
-    width: 3px;
-    border-radius: 3px;
-    background: var(--el-color-primary);
-}
-
-/* 统一的底部按钮样式 */
-.footer-btn {
-    border: 0;
-    background: transparent;
-    font: inherit;
-    flex-shrink: 0;
-    position: relative;
-    width: 34px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
-    cursor: pointer;
-    color: var(--text-secondary);
-    transition: color 0.2s, background-color 0.2s;
-}
-
-.footer-btn:hover {
-    color: var(--el-color-primary);
-    background-color: var(--bg-color);
-}
-
-.footer-btn.active,
-.music-control.playing {
-    color: var(--el-color-primary);
-}
-
-/* 覆盖全局 .theme-toggle 的内边距，保持按钮尺寸统一 */
-.theme-toggle {
-    padding: 0;
-    gap: 0;
-    font-size: inherit;
-}
-
-/* 背景开启时：半透明遮罩提升可读性，内容置于遮罩之上 */
-
-
-.sidebar.has-bg::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-color: var(--sidebar-overlay);
-    pointer-events: none;
-    z-index: 0;
-}
-
-.sidebar.has-bg .logo,
-.sidebar.has-bg .sidebar-menu,
-.sidebar.has-bg .sidebar-footer {
-    position: relative;
-    z-index: 1;
-}
-
-/* ===== 移动端适配 ===== */
-.menu-btn {
-    display: none;
-    position: fixed;
-    top: 12px;
-    left: 12px;
-    z-index: 1002;
-    width: 36px;
-    height: 36px;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
+    padding-bottom: 88px;
+    scroll-padding: 24px;
     background: var(--content-bg);
-    border: 1px solid var(--border-color);
-    color: var(--text-color);
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    outline: none;
 }
-
-.sidebar-mask {
-    display: none;
+.content > :not(.home) { margin-top: clamp(36px, 5vw, 72px); }
+.content > * { width: var(--frame); margin-inline: auto; }
+.fade-slide-enter-active { transition: opacity .32s, transform .4s var(--ease); }
+.fade-slide-leave-active { transition: opacity .14s; }
+.fade-slide-enter-from { opacity: 0; transform: translateY(10px); }
+.fade-slide-leave-to { opacity: 0; }
+@media (max-width: 1120px) {
+    nav { gap: 18px; font-size: 14px; }
 }
-
-@media (max-width: 768px) {
-    .menu-btn {
-        display: flex;
-    }
-
-    .sidebar-mask {
+@media (max-width: 1000px) {
+    .layout { --bar: 64px; }
+    .logo { font-size: 21px; gap: 7px; }
+    .logo-avatar { width: 36px; height: 36px; }
+    .menu-btn { display: flex; order: 1; margin-left: 10px; }
+    .tools { margin-left: auto; }
+    .sidebar-mask { position: fixed; inset: calc(var(--bar) + 1px) 0 0; background: #07112855; }
+    nav {
+        position: fixed;
+        inset: calc(var(--bar) + 1px) 0 0 auto;
+        width: min(86vw, 340px);
+        padding: 16px 20px 36px;
         display: block;
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.4);
-        z-index: 1000;
-    }
-
-    .sidebar {
-        position: fixed;
+        overflow-y: auto;
+        background: var(--content-bg);
         visibility: hidden;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        z-index: 1001;
-        transform: translateX(-100%);
-        transition: transform 0.25s ease, visibility 0.25s ease;
+        transform: translateX(100%);
+        transition: transform .32s var(--ease), visibility .32s;
+        font-size: 16px;
     }
-
-    .sidebar.menu-open {
-        visibility: visible;
-        transform: translateX(0);
-    }
-
-    .content {
-        padding: 56px 12px 12px;
-    }
+    nav.menu-open { visibility: visible; transform: none; }
+    .nav-link, #ideas a { gap: 16px; padding: 14px 16px; border-radius: 10px; min-height: 50px; }
+    .nav-link::after, .group-toggle { display: none; }
+    .nav-icon { display: inline-flex; }
+    .group-label { display: block; margin: 16px 16px 6px; font-size: 13px; color: var(--text-secondary); }
+    #ideas { display: grid; position: static; border: none; padding: 0; box-shadow: none; }
+    .nav-link.active, #ideas .router-link-active { background: var(--accent-wash); }
 }
-</style>
-
-<!-- 页面切换过渡（作用于路由页面根元素，需非 scoped） -->
-<style>
-.fade-slide-enter-active,
-.fade-slide-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
+@media (max-width: 470px) {
+    .tools { gap: 0; }
+    .menu-btn { margin-left: 0; }
+    .tool { width: 36px; height: 42px; }
+    .bg-toggle { margin-left: 0; }
+    .bg-toggle::before { display: none; }
 }
-
-.fade-slide-enter-from {
-  opacity: 0;
-  transform: translateY(10px);
+@media (max-width: 410px) {
+    .masthead-inner { width: calc(100% - 24px); }
+    .tool { width: 34px; }
 }
-
-.fade-slide-leave-to {
-  opacity: 0;
-  transform: translateY(-10px);
+@media (max-width: 376px) {
+    .logo-avatar { display: none; }
+}
+@media (max-width: 330px) {
+    .tool { width: 32px; }
 }
 </style>

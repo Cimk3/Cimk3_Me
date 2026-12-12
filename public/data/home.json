@@ -3,71 +3,159 @@
     {
       "kind": "project",
       "refId": "ink-notes",
-      "reason": "从随手记到待办，看看一个本地笔记应用怎样组织日常记录。",
+      "reason": "我把笔记和待办放进了同一个应用，数据就存在手机里。",
       "en": {
-        "reason": "See how a local notes app organizes quick ideas and everyday tasks."
+        "reason": "I built a notes app that keeps my notes and to-dos on my phone."
       }
     },
     {
       "kind": "post",
       "refId": "hello",
-      "reason": "第一次来，可以从这篇网站介绍开始。",
+      "reason": "第一次来？这篇写了我平时都在这里发些什么。",
       "en": {
-        "reason": "New here? Start with a short introduction to the site."
+        "reason": "New here? I wrote a short post about what I put on this site."
       }
     },
     {
       "kind": "work",
       "refId": "trhy_p",
-      "reason": "从三个孩子的命运展开，进入这个修仙故事的世界。",
+      "reason": "一场大灾过后，只有三个孩子活了下来。",
       "en": {
-        "reason": "Enter a cultivation story through the fate of three children."
+        "reason": "Three children survive the night their families are killed."
       }
     }
   ],
   "updates": [
     {
+      "id": "site-redesign",
+      "date": "2026-12-13",
+      "title": "又把我的个人主页折腾了一遍",
+      "description": "这次连左边那一排菜单都搬走了。顺便给这篇文章弄了个英文版。",
+      "to": "/blog/site-redesign",
+      "en": {
+        "title": "I went and redesigned my site again",
+        "description": "Even the sidebar had to go this time. I wrote this post in English too."
+      }
+    },
+    {
+      "id": "fangcun-120",
+      "date": "2026-12-12",
+      "title": "方寸街区 1.2.0 新增了 19 件摆件",
+      "description": "这次做了超市货架、电子黑板、机场行李车，还给蒸笼做了饺子和小笼包两款。",
+      "to": "/project?project=food-and-table",
+      "en": {
+        "title": "19 new props in Fangcun District 1.2.0",
+        "description": "I added supermarket shelves, a digital blackboard, airport luggage carts and two steamers, one with dumplings and one with soup dumplings."
+      }
+    },
+    {
+      "id": "fangcun-111",
+      "date": "2026-12-07",
+      "title": "修好了方寸街区里的六件台柜",
+      "description": "1.1.1 补齐了台柜缺失的面，修了接缝。台面上照样能摆东西。",
+      "to": "/project?project=food-and-table",
+      "en": {
+        "title": "Six counter models fixed in Fangcun District",
+        "description": "Version 1.1.1 fixes missing faces and seams on six counters. You can still place items on top."
+      }
+    },
+    {
+      "id": "zhuang-brocade-redesign",
+      "date": "2026-12-02",
+      "title": "重做了壮锦介绍页",
+      "description": "这次把纹样和织法分开讲，还挑了六件日常用品，看看同样的花纹用在围巾和桌旗上有什么不同。",
+      "to": "/project?project=zhuang-brocade",
+      "en": {
+        "title": "I rebuilt the Zhuang brocade page",
+        "description": "The new page covers patterns and weaving separately. Six examples show how the designs look on objects such as scarves and table runners."
+      }
+    },
+    {
+      "id": "fangcun-rename",
+      "date": "2026-11-28",
+      "title": "方寸食光改名叫方寸街区了",
+      "description": "从 1.0.0 开始用这个名字。除了餐桌上的东西，现在还能布置酒店、书店和便利店。",
+      "to": "/project?project=food-and-table",
+      "en": {
+        "title": "Food & Table is now Fangcun District",
+        "description": "I changed the name in 1.0.0. The add-on now has props for hotels, bookstores and convenience stores as well as dining tables."
+      }
+    },
+    {
+      "id": "sparks-and-archive",
+      "date": "2026-11-24",
+      "title": "在「灵感」里加了 Sparks",
+      "description": "短一点的想法就放在这里，第一条写的是 TCP/IP 五层模型。文章页也加了专题、分类和年份筛选。",
+      "to": "/sparks",
+      "en": {
+        "title": "Sparks is now under Inspiration",
+        "description": "I’m posting shorter notes here, starting with the five layers of TCP/IP. The blog also has topics and filters for category and year."
+      }
+    },
+    {
       "id": "iron-rain-site-update",
       "date": "2026-11-19",
-      "title": "《代号：铁雨》开放试玩",
-      "description": "项目页加入试玩入口，网站也缩小了作品集封面和入口脚本的体积。",
+      "title": "《代号：铁雨》可以试玩了",
+      "description": "在项目页就能打开游戏。我还压缩了小说封面，减少了首页要下载的脚本。",
       "to": "/blog/operation-iron-rain-site-update",
       "en": {
-        "title": "Play Operation // Iron Rain online",
-        "description": "The project has a browser demo, and the site now loads smaller covers and startup scripts."
+        "title": "Operation // Iron Rain is playable online",
+        "description": "You can launch the game from Projects. I also compressed the book covers and cut the initial JavaScript download."
+      }
+    },
+    {
+      "id": "beichen-chapters",
+      "date": "2026-11-12",
+      "title": "《北辰案》前八章上线了",
+      "description": "从第一章《调任》到第八章《天子执棋》，都能在作品集里读到。",
+      "to": "/works/bei_chen_an",
+      "en": {
+        "title": "The first eight chapters of The Beichen Case are online",
+        "description": "Read from Reassignment through The Emperor’s Move in Works."
+      }
+    },
+    {
+      "id": "resource-library",
+      "date": "2026-11-11",
+      "title": "加了一个资源页",
+      "description": "把前端文档、开发工具、基岩版附加包示例和游戏工具放在了一起。",
+      "to": "/resources",
+      "en": {
+        "title": "A new Resources page",
+        "description": "I collected web development docs, coding tools, Bedrock add-on examples and game utilities."
       }
     },
     {
       "id": "homepage-reading",
       "date": "2026-11-10",
-      "title": "整理主页的浏览入口",
-      "description": "把推荐内容和最近在做的事放到首页，第一次来更容易找到方向。",
+      "title": "改了改首页",
+      "description": "我把推荐的项目、文章和小说放到了首页，最近的改动也记在这里。",
       "to": "/",
       "en": {
-        "title": "Making the homepage easier to explore",
-        "description": "Bringing recommendations and recent work together for a clearer starting point."
+        "title": "A new homepage layout",
+        "description": "The homepage now has picks from my projects, posts and stories, along with these updates."
       }
     },
     {
       "id": "project-cases",
       "date": "2026-11-10",
-      "title": "补充项目里的使用场景",
-      "description": "从墨记、Moji-Web 和方寸食光开始，简短记录需求、用法与更新中的取舍。",
+      "title": "补了几篇项目介绍",
+      "description": "写了写我为什么做墨记、Moji-Web 和方寸街区（当时还叫方寸食光），怎么用，后来又改了什么。",
       "to": "/project",
       "en": {
-        "title": "Adding context to project introductions",
-        "description": "Brief notes on the needs, uses, and tradeoffs behind Moji-Notes, Moji-Web, and Food & Table."
+        "title": "Notes on three projects",
+        "description": "I wrote about why I built Moji-Notes, Moji-Web and Fangcun District (then called Food & Table), how they work and what I’ve changed."
       }
     },
     {
       "id": "reading-guides",
       "date": "2026-11-10",
-      "title": "给小说补上阅读说明",
-      "description": "整理《如念》和《天人合一·前传》的关系，说明正文与设定的阅读顺序。",
+      "title": "给两篇小说加了阅读说明",
+      "description": "《如念》和《天人合一·前传》先看哪篇？设定要提前看吗？我在作品页写了说明。",
       "to": "/works",
       "en": {
-        "title": "Adding reading guides to the stories",
-        "description": "Explaining how the two works connect and where to start with story chapters and worldbuilding."
+        "title": "Where to start reading",
+        "description": "I added a note on which story to read first and when to look up the characters and cultivation realms."
       }
     }
   ]

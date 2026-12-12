@@ -106,6 +106,10 @@ async function validateContent(projectRoot) {
         if (!lookup || !Array.isArray(records) || !records.some(item => item?.[lookup[1]] === entry.refId)) report(at, `推荐入口不存在: ${entry.kind}/${entry.refId}`)
       }
       const routes = new Set(['/', '/project', '/blog', '/inspiration', '/sparks', '/works', '/resources', '/connect'])
+      const projects = documents.get('data/projects.json')
+      if (Array.isArray(projects)) projects.forEach(project => {
+        if (text(project?.id)) routes.add(`/project?project=${encodeURIComponent(project.id)}`)
+      })
       const collections = documents.get('data/resources.json')?.collections
       if (Array.isArray(collections)) collections.forEach(collection => { if (collection?.id) routes.add(`/resources/${collection.id}`) })
       const posts = documents.get('data/posts.json')
@@ -158,6 +162,10 @@ async function validateContent(projectRoot) {
           bilingual(item, ['title', 'summary'], at)
           if (!Number.isFinite(dateValue(item.date)) || !item.date.includes('T')) report(`${at}.date`, '无效文章日期，应为含时区的 ISO 时间')
           resource(item.md, `${at}.md`)
+          if (item.en?.md !== undefined) {
+            if (!text(item.en.md) || !/^\/blog\/[^?#]+\.md$/.test(item.en.md)) report(`${at}.en.md`, '英文正文应为 /blog/ 下的 Markdown 文件')
+            else resource(item.en.md, `${at}.en.md`)
+          }
         }
         if (name === 'inspirations') {
           bilingual(item, ['title'], at)

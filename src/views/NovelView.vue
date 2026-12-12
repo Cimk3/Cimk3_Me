@@ -6,7 +6,7 @@
     <LoadError v-else-if="error" :error="error" @retry="load" />
     <template v-else>
       <router-link to="/works" class="back-btn">
-        <el-icon :size="16"><Icon icon="mdi:arrow-left" /></el-icon>
+        <el-icon :size="16"><ArrowLeft /></el-icon>
         <span>{{ t('msg.back') }}</span>
       </router-link>
 
@@ -47,10 +47,10 @@
           v-for="ch in novel.chapters"
           :key="ch.id"
           :to="`/works/${novel.id}/${ch.id}`"
-          class="chapter-item"
+          v-reveal class="chapter-item"
         >
           <span class="chapter-title">{{ chapterFor(ch).title }}</span>
-          <el-icon :size="16" class="chapter-arrow"><Icon icon="mdi:chevron-right" /></el-icon>
+          <el-icon :size="16" class="chapter-arrow"><ArrowRight /></el-icon>
         </router-link>
       </div>
     </template>
@@ -78,6 +78,7 @@ usePageTitle(() => error.value ? t('error.title') : loading.value ? t('menu.work
 </script>
 
 <style scoped>
+.novel { max-width: 900px; }
 .back-btn {
   display: inline-flex;
   align-items: center;
@@ -116,7 +117,7 @@ usePageTitle(() => error.value ? t('error.title') : loading.value ? t('menu.work
 
 .novel-meta h1 {
   margin: 0 0 12px;
-  font-size: 24px;
+  font-size: clamp(26px, 3vw, 36px);
   color: var(--text-color);
 }
 

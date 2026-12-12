@@ -11,6 +11,7 @@ import {
 } from '@element-plus/icons-vue'
 import GithubIcon from './components/GithubIcon.vue'
 import './styles/index.css'
+import reveal from './utils/reveal'
 import { Icon } from '@iconify/vue'
 import i18n from './i18n'
 
@@ -26,6 +27,7 @@ for (const [key, component] of Object.entries(icons)) {
 }
 app.component('GithubIcon', GithubIcon)
 app.component('Icon', Icon)
+app.directive('reveal', reveal)
 app.use(ElementPlus)
 app.use(router)
 app.use(i18n)

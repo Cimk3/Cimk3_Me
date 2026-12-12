@@ -34,7 +34,7 @@
       <template v-if="!isDetail && !hasSearch">
         <el-empty v-if="!visibleCollections.length" :description="t('resources.noCollections')" />
         <div v-else class="resource-collections">
-          <article v-for="collection in visibleCollections" :key="collection.id" class="collection-card">
+          <article v-for="(collection, index) in visibleCollections" v-reveal="index % 2 * 80" :key="collection.id" class="collection-card">
             <router-link class="collection-cover-link" :to="collectionLink(collection)" :aria-label="`${t('resources.view')}: ${localized(collection, locale).title}`" tabindex="-1" aria-hidden="true">
               <img :src="collection.cover" alt="" class="collection-cover" width="960" height="320" />
             </router-link>
@@ -102,8 +102,7 @@ usePageTitle(() => error.value ? t('error.title') : isDetail.value && currentCol
 
 <style scoped>
 .resources-page {
-  --resource-secondary: #717784;
-  font-family: "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --resource-secondary: var(--text-secondary);
   color: var(--text-color);
 }
 html.dark .resources-page { --resource-secondary: #a3a6ad; }
@@ -116,11 +115,14 @@ html.dark .resources-page { --resource-secondary: #a3a6ad; }
 .resource-search button { display: inline-flex; border: 0; background: transparent; color: var(--resource-secondary); cursor: pointer; padding: 6px; }
 .resource-categories { display: flex; gap: 10px; flex-shrink: 0; }
 .resource-categories button { min-width: 88px; padding: 9px 18px; border: 1px solid var(--border-color); border-radius: 22px; background: var(--content-bg); color: var(--text-color); font: inherit; font-size: 15px; cursor: pointer; }
-.resource-categories button.selected { color: white; border-color: #1269bd; background: #1269bd; }
+.resource-categories button.selected { color: white; border-color: var(--accent-fill); background: var(--accent-fill); }
 .resource-collections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .collection-card { min-width: 0; overflow: hidden; background: var(--content-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px 12px 0; }
 .collection-cover-link { display: block; overflow: hidden; border-radius: 9px; }
-.collection-cover { display: block; width: 100%; height: auto; aspect-ratio: 3.5 / 1; object-fit: cover; }
+.collection-card, .resource-categories button { transition: border-color .25s, background-color .25s, color .25s; }
+.collection-card:hover, .resource-categories button:hover { border-color: var(--link-color); }
+.collection-card:hover .collection-cover { transform: scale(1.04); }
+.collection-cover { transition: transform .65s var(--ease); display: block; width: 100%; height: auto; aspect-ratio: 3.5 / 1; object-fit: cover; }
 .collection-copy { padding: 16px 6px 20px; }
 .collection-copy h2 { font-size: 22px; line-height: 1.5; margin-bottom: 8px; overflow-wrap: anywhere; }
 .collection-copy h2 a { color: inherit; text-decoration: none; }

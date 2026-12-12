@@ -1,13 +1,13 @@
 [
   {
     "slug": "hello",
-    "title": "关于这个网站：记录项目，也写故事",
+    "title": "我在这个网站上放了些什么",
     "date": "2026-08-25T14:10:00+08:00",
-    "summary": "从个人项目到小说创作，介绍这个网站现在可以读到什么，以及适合从哪里开始。",
+    "summary": "我在这里放自己做的小工具和小游戏，也连载小说。第一次来，可以先看看这篇。",
     "md": "/blog/hello.md",
     "en": {
-      "title": "About This Site: Projects and Stories",
-      "summary": "An introduction to the projects, writing, and places to start on this site."
+      "title": "What’s on this site",
+      "summary": "I post my tools, games and fiction here. This is a quick tour."
     },
     "category": "essay"
   },
@@ -15,23 +15,23 @@
     "slug": "recommend",
     "title": "剧集推荐：《福尔摩斯探案集》的布雷特版",
     "date": "2026-08-25T22:15:00+08:00",
-    "summary": "从人物气质、故事和时代氛围，聊聊这版福尔摩斯为什么让我印象深刻。",
+    "summary": "布雷特演的福尔摩斯，简直像从书里走出来的。聊聊我喜欢的几个细节，还有剧里的故事和年代感。",
     "md": "/blog/recommend.md",
     "en": {
-      "title": "A TV Recommendation: Jeremy Brett’s Sherlock Holmes",
-      "summary": "What makes this portrayal of Holmes, its stories, and its period atmosphere memorable to me."
+      "title": "Why I like Jeremy Brett’s Sherlock Holmes",
+      "summary": "What I love about Jeremy Brett’s Holmes, from the way he plays the detective to the atmosphere of the series."
     },
     "category": "essay"
   },
   {
     "slug": "firstWork",
-    "title": "《如念》上线：故事之外的一次重逢",
+    "title": "先发个特别篇，《如念》",
     "date": "2026-08-26T21:28:00+08:00",
-    "summary": "以思念与重逢展开的特别篇；想了解它与正篇的关系，可以先看作品页的阅读说明。",
+    "summary": "正篇还在改，我先把池玉婉和叶天丘重逢的故事发了出来。作品页写了两篇的阅读顺序。",
     "md": "/blog/作品上线.md",
     "en": {
-      "title": "Ru Nian: Longing and Reunion",
-      "summary": "A special episode about longing and reunion. The work page explains its relationship to the main story."
+      "title": "Ru Nian is online",
+      "summary": "I was still revising the main story when I posted this reunion between Chi Yuwan and Ye Tianqiu. The story page has a reading guide."
     },
     "category": "announcement"
   },
@@ -39,36 +39,49 @@
     "slug": "trhy_p_start",
     "title": "《天人合一·前传》上线与设定调整",
     "date": "2026-08-27T22:56:00+08:00",
-    "summary": "从章节拆分到境界设定，记录这部修仙故事开始在个人网站连载时的想法。",
+    "summary": "原来的第一章只有两千多字，我还是把它拆成了三章。修行境界也打算重新排一遍。",
     "md": "/blog/正篇上线.md",
     "en": {
-      "title": "Heaven and Humanity as One: Launch and Worldbuilding",
-      "summary": "Thoughts on splitting chapters and revising cultivation realms when the story first appeared on this site."
+      "title": "Heaven and Humanity as One is online",
+      "summary": "The first chapter was only about 2,000 Chinese characters long. I split it into three and decided to rework the cultivation ranks."
     },
     "category": "announcement"
   },
   {
     "slug": "bei-chen-an-launch",
-    "title": "《北辰案》上线：从青云工程开始的一场调查",
+    "title": "《北辰案》上线了，先查青云工程",
     "date": "2026-11-12T22:45:23+08:00",
-    "summary": "新小说《北辰案》加入作品集，现有八章，从《调任》读到《天子执棋》。",
+    "summary": "青云工程的账目有问题，查下去却牵出了北辰投资。现在能读到前八章，从《调任》到《天子执棋》。",
     "md": "/blog/bei-chen-an-launch.md",
     "en": {
-      "title": "The Beichen Case: An Investigation Begins with the Qingyun Project",
-      "summary": "The Beichen Case joins the works collection with eight chapters, from Reassignment to The Emperor’s Move."
+      "title": "The Beichen Case opens with the Qingyun investigation",
+      "summary": "The first eight chapters of my mystery novel are online, from Reassignment to The Emperor’s Move."
     },
     "category": "announcement"
   },
   {
     "slug": "operation-iron-rain-site-update",
-    "title": "《代号：铁雨》开放试玩，个人站加载优化",
+    "title": "《代号：铁雨》开放试玩，小说封面也压到了 315 KiB",
     "date": "2026-11-19T00:09:48+08:00",
-    "summary": "新游戏可以在浏览器里试玩。个人站也压缩了作品集封面，并减少了首次打开页面时需要加载的脚本。",
+    "summary": "《代号：铁雨》可以在浏览器里玩了。我还把三张小说封面从约 9.4 MiB 压到了 315 KiB，首次加载的脚本也小了。",
     "md": "/blog/operation-iron-rain-site-update.md",
     "en": {
-      "title": "Play Operation // Iron Rain online and load the site with less data",
-      "summary": "Try the new browser game. The site also has smaller work covers and a smaller initial JavaScript download."
+      "title": "Operation // Iron Rain is playable online",
+      "summary": "The game now runs in your browser. I also cut the three book covers from about 9.4 MiB to 315 KiB and trimmed the initial JavaScript download."
     },
     "category": "announcement"
+  },
+  {
+    "slug": "site-redesign",
+    "title": "又把我的个人主页折腾了一遍",
+    "date": "2026-12-13T00:11:00+08:00",
+    "summary": "这次干脆让 Codex 把整个网站回炉重造了一下。你们猜猜，现在打开主页能看到几个我的头像？",
+    "md": "/blog/site-redesign.md",
+    "en": {
+      "title": "I went and redesigned my site again",
+      "summary": "I asked Codex to redo the whole site. Care to guess how many times my avatar ended up on the homepage?",
+      "md": "/blog/site-redesign.en.md"
+    },
+    "category": "essay"
   }
 ]

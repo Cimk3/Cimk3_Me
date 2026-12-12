@@ -2,10 +2,10 @@
   {
     "id": "game-projects",
     "title": "游戏项目",
-    "description": "游戏项目、试玩公告与相关创作资源。",
+    "description": "我做的游戏、试玩消息，还有做模组用的工具。",
     "en": {
       "title": "Game projects",
-      "description": "Game projects, launch notes, and resources for creating games."
+      "description": "My games, demo releases and tools for making mods."
     },
     "items": [
       {
@@ -33,10 +33,10 @@
   {
     "id": "personal-site",
     "title": "个人站记录",
-    "description": "网站介绍，以及页面和加载方面的更新记录。",
+    "description": "网站介绍和改版记录，包括我怎么压缩图片、精简脚本。",
     "en": {
-      "title": "Personal site notes",
-      "description": "An introduction to this site and notes on its pages and loading improvements."
+      "title": "Site notes",
+      "description": "What’s on this site and how I’ve changed the layout and cut download sizes."
     },
     "items": [
       {
@@ -46,6 +46,10 @@
       {
         "kind": "post",
         "refId": "operation-iron-rain-site-update"
+      },
+      {
+        "kind": "post",
+        "refId": "site-redesign"
       }
     ]
   }

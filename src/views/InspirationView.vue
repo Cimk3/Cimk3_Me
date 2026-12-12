@@ -10,7 +10,7 @@
       <div class="inspiration-grid">
         <button
           type="button"
-          v-for="item in sortedInspirations"
+          v-for="(item, index) in sortedInspirations" v-reveal="index * 60"
           :key="item.id"
           class="inspiration-card"
           :aria-label="itemFor(item).title"
@@ -27,6 +27,7 @@
     <el-dialog
       v-model="dialogVisible"
       class="inspiration-dialog"
+      append-to-body
       :title="selected ? itemFor(selected).title : t('menu.inspiration')"
       :show-close="false"
       width="min(960px, 94vw)"
@@ -84,9 +85,9 @@ function openDialog(item) {
 
 <style scoped>
 .inspiration-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 20px; }
-.inspiration-card { display: flex; flex-direction: column; align-items: stretch; min-width: 0; width: 100%; font: inherit; text-align: left; background: var(--content-bg); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; cursor: pointer; transition: box-shadow .2s, border-color .2s; }
-.inspiration-card:hover { border-color: var(--el-color-primary); box-shadow: 0 6px 18px rgba(0,0,0,.1); }
-.card-image { display: block; width: 100%; height: clamp(160px, 20vw, 230px); object-fit: cover; background: var(--bg-color); border-bottom: 1px solid var(--border-color); }
+.inspiration-card { display: flex; flex-direction: column; align-items: stretch; min-width: 0; width: 100%; font: inherit; text-align: left; background: var(--content-bg); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; cursor: pointer; transition: transform .35s var(--ease), border-color .2s; }
+.inspiration-card:hover { border-color: var(--el-color-primary); transform: translateY(-5px); }
+.card-image { display: block; width: 100%; aspect-ratio: 1.2; object-fit: cover; background: var(--bg-color); border-bottom: 1px solid var(--border-color); }
 .card-footer { padding: 14px 16px; }
 .card-title { display: block; line-height: 1.7; overflow-wrap: anywhere; color: var(--text-color); font-size: 15px; font-weight: 600; }
 .dialog-body { position: relative; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); height: min(600px, calc(100dvh - 64px)); min-height: 0; }

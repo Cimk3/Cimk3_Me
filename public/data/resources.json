@@ -4,18 +4,18 @@
       "id": "frontend",
       "category": "study",
       "title": "前端学习",
-      "description": "从基础文档到框架指南，按需要查阅，也适合作为入门起点。",
+      "description": "学 HTML、CSS 和 JavaScript 可以看 MDN，写 Vue 组件时可以查官方指南。",
       "cover": "/images/resources/frontend.webp",
       "updated": "2026-11-11",
       "en": {
         "title": "Frontend Learning",
-        "description": "Start with the fundamentals or look up a specific question in the official guides."
+        "description": "Start with MDN for HTML, CSS and JavaScript. The Vue guide covers components."
       },
       "items": [
         {
           "id": "mdn",
           "title": "MDN 学习 Web 开发",
-          "description": "从 HTML、CSS 和 JavaScript 基础开始，适合入门和查漏补缺。",
+          "description": "HTML、CSS 和 JavaScript 的基础教程，也可以单独查某个知识点。",
           "url": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development",
           "type": "documentation",
           "languages": [
@@ -24,13 +24,13 @@
           ],
           "en": {
             "title": "Learn Web Development — MDN",
-            "description": "A structured starting point for HTML, CSS, and JavaScript fundamentals."
+            "description": "Lessons on HTML, CSS and JavaScript. You can also look up individual topics."
           }
         },
         {
           "id": "vue",
           "title": "Vue 官方指南",
-          "description": "了解 Vue 的基础概念、组件与常用写法，适合边学边对照示例。",
+          "description": "Vue 的基本用法和组件示例。",
           "url": "https://cn.vuejs.org/guide/introduction",
           "type": "documentation",
           "languages": [
@@ -39,7 +39,7 @@
           ],
           "en": {
             "title": "Vue Official Guide",
-            "description": "Learn Vue concepts, components, and common patterns alongside examples."
+            "description": "Vue basics and examples of how to write components."
           }
         }
       ]
@@ -48,18 +48,18 @@
       "id": "devtools",
       "category": "study",
       "title": "实用开发工具",
-      "description": "整理编辑器与版本管理的官方资料，遇到问题时更容易找到入口。",
+      "description": "VS Code 的设置和扩展怎么用，Git 分支怎么管，都能在这里查。",
       "cover": "/images/resources/devtools.webp",
       "updated": "2026-11-11",
       "en": {
         "title": "Development Tools",
-        "description": "Official references for editing code and managing versions, collected in one place."
+        "description": "The VS Code docs cover settings and extensions. Pro Git explains branches and collaboration."
       },
       "items": [
         {
           "id": "vscode",
           "title": "VS Code 文档",
-          "description": "查看编辑器的基础操作、配置与扩展说明，适合按问题查阅。",
+          "description": "查编辑器的常用操作、设置和扩展。",
           "url": "https://code.visualstudio.com/docs",
           "type": "documentation",
           "languages": [
@@ -67,13 +67,13 @@
           ],
           "en": {
             "title": "VS Code Documentation",
-            "description": "Find the editor’s setup instructions, features, configuration, and extension guides."
+            "description": "How to use the editor, change settings and install extensions."
           }
         },
         {
           "id": "pro-git",
           "title": "Pro Git 中文版",
-          "description": "从基本操作到分支与协作，系统了解 Git 的使用方式。",
+          "description": "从常用命令讲到分支管理和多人协作。",
           "url": "https://git-scm.com/book/zh/v2",
           "type": "documentation",
           "languages": [
@@ -82,7 +82,7 @@
           ],
           "en": {
             "title": "Pro Git",
-            "description": "A structured introduction to Git, from everyday commands to branches and collaboration."
+            "description": "Git commands, branching and working with others."
           }
         }
       ]
@@ -91,18 +91,18 @@
       "id": "minecraft",
       "category": "game",
       "title": "Minecraft 创作",
-      "description": "基岩版附加包的创作资料与官方示例，适合学习和对照结构。",
+      "description": "做基岩版附加包时，可以对照官方文档和示例看文件怎么放。",
       "cover": "/images/resources/minecraft.webp",
       "updated": "2026-11-11",
       "en": {
         "title": "Minecraft Creation",
-        "description": "Documentation and official examples for creating Minecraft Bedrock add-ons."
+        "description": "Bedrock add-on guides and sample files from Mojang."
       },
       "items": [
         {
           "id": "creator-docs",
           "title": "基岩版创作者文档",
-          "description": "了解资源包、行为包和自定义内容的制作方式，适合从入门指南开始。",
+          "description": "怎么做资源包、行为包和自定义内容。",
           "url": "https://learn.microsoft.com/zh-cn/minecraft/creator/",
           "type": "documentation",
           "languages": [
@@ -111,14 +111,14 @@
           ],
           "en": {
             "title": "Bedrock Creator Documentation",
-            "description": "Start with guides to resource packs, behavior packs, and custom content."
+            "description": "How to build resource packs, behavior packs and custom content."
           },
           "edition": "bedrock"
         },
         {
           "id": "bedrock-samples",
           "title": "Mojang 官方示例",
-          "description": "查看基岩版附加包的示例与资源结构，适合与官方文档配合阅读。",
+          "description": "Mojang 提供的示例文件，可以和创作者文档对着看。",
           "url": "https://github.com/Mojang/bedrock-samples",
           "type": "sample",
           "languages": [
@@ -126,7 +126,7 @@
           ],
           "en": {
             "title": "Mojang Bedrock Samples",
-            "description": "Explore sample add-on assets and structures alongside the creator documentation."
+            "description": "Sample files from Mojang to use alongside the creator docs."
           },
           "edition": "bedrock"
         }
@@ -136,18 +136,18 @@
       "id": "game-tools",
       "category": "game",
       "title": "游戏实用工具",
-      "description": "收集游戏启动与模组管理入口，使用前可先阅读原作者说明。",
+      "description": "启动游戏、装模组和管理整合包的工具。安装前可以先看看作者的说明。",
       "cover": "/images/resources/game-tools.webp",
       "updated": "2026-11-11",
       "en": {
         "title": "Game Utilities",
-        "description": "Launchers and mod-management tools, with direct links to their developers."
+        "description": "Tools for launching games and managing mods and modpacks. See the developers’ instructions before installing."
       },
       "items": [
         {
           "id": "prism",
           "title": "Prism Launcher",
-          "description": "在不同实例间组织 Minecraft 与模组配置，功能与安装方式以原作者说明为准。",
+          "description": "可以给不同的 Minecraft 实例各配一套模组。功能和安装步骤以官网说明为准。",
           "url": "https://prismlauncher.org/",
           "type": "tool",
           "languages": [
@@ -155,14 +155,14 @@
           ],
           "en": {
             "title": "Prism Launcher",
-            "description": "Organize Minecraft instances and mod configurations. Check the developer’s guidance before installing."
+            "description": "Keep separate mod setups for different Minecraft instances. See the official site for features and setup instructions."
           },
           "edition": "java"
         },
         {
           "id": "modrinth",
           "title": "Modrinth App",
-          "description": "浏览和管理模组与整合包，入口指向原作者提供的应用页面。",
+          "description": "用来找模组、装整合包。链接指向 Modrinth 官方应用页。",
           "url": "https://modrinth.com/app",
           "type": "tool",
           "languages": [
@@ -170,7 +170,7 @@
           ],
           "en": {
             "title": "Modrinth App",
-            "description": "Discover and manage mods and modpacks through the developer’s app page."
+            "description": "Find and manage mods and modpacks. The link opens the official app page."
           },
           "edition": "java"
         }

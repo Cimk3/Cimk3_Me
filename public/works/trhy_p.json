@@ -83,15 +83,15 @@
   },
   "readingGuide": {
     "genre": "修仙 · 复仇 · 成长",
-    "relation": "本篇从家族遭逢大灾讲起，追随三个幸存孩子的成长。《如念》是同一故事的特别篇，侧重人物情感。",
-    "order": "初次阅读建议从「第一章 大灾」开始，按目录阅读正文。「角色概念图」和「境界设定」是可选补充，遇到人物或修行境界时再查也可以。",
+    "relation": "这篇从那场大灾写起，讲三个幸存的孩子后来怎么长大。《如念》是特别篇，写的是其中一段感情。",
+    "order": "从「第一章 大灾」往下读就行。「角色概念图」和「境界设定」不用先看，读到不熟的人物或境界时再翻。",
     "startChapter": "1",
     "relatedWorkId": "ru_nian",
     "updated": "2026-11-10",
     "en": {
       "genre": "Cultivation · Revenge · Coming of Age",
-      "relation": "This story begins with a catastrophe and follows three surviving children. Ru Nian is a related special episode focused on the characters’ relationships.",
-      "order": "Start with Chapter 1: Catastrophe and follow the story chapters in order. Character illustrations and cultivation realms are optional references that can be read when needed."
+      "relation": "The prequel follows the three children who survived the disaster. Ru Nian tells the story of one relationship in more detail.",
+      "order": "Start with Chapter 1, Catastrophe. You can look up the character art and cultivation ranks as you go."
     }
   }
 }

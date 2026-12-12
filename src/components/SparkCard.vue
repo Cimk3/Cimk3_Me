@@ -1,5 +1,5 @@
 <template>
-  <article class="spark-card">
+  <article v-reveal class="spark-card">
     <header class="spark-author">
       <img :src="profile.avatar" :alt="profile.name" width="56" height="56" />
       <div class="spark-byline">

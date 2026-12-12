@@ -7,7 +7,7 @@
     <LoadError v-else-if="error" :error="error" @retry="load" />
     <el-empty v-else-if="!works.length" :description="t('msg.empty')" />
     <div v-else class="works-grid">
-      <router-link v-for="w in works" :key="w.id" :to="`/works/${w.id}`" class="work-card">
+      <router-link v-for="(w, index) in works" v-reveal="index * 80" :key="w.id" :to="`/works/${w.id}`" class="work-card">
         <img class="work-cover" :src="w.cover" :alt="workFor(w).title" loading="lazy" />
         <div class="work-info">
           <h3>{{ workFor(w).title }}</h3>
@@ -49,7 +49,7 @@ const { data: works, loading, error, load } = useMountedContent(() => fetchJson(
 .work-card:hover {
   transform: translateY(-4px);
   border-color: var(--el-color-primary);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 16px 42px #142c580f;
 }
 
 .work-cover {
@@ -60,12 +60,12 @@ const { data: works, loading, error, load } = useMountedContent(() => fetchJson(
 }
 
 .work-info {
-  padding: 16px 20px;
+  padding: 22px 24px 28px;
 }
 
 .work-info h3 {
   margin: 0 0 8px;
-  font-size: 18px;
+  font-size: 22px;
   color: var(--text-color);
 }
 

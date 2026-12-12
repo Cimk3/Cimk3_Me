@@ -82,10 +82,9 @@ usePageTitle(() => error.value ? t('error.title') : loading.value ? t('menu.work
 }
 
 .chapter-sheet {
-  padding: clamp(18px, 5vw, 48px);
+  padding: 0;
   background: var(--content-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 14px;
+  font-size: clamp(17px, 1.5vw, 19px);
   color: var(--text-color);
 }
 
@@ -126,6 +125,7 @@ usePageTitle(() => error.value ? t('error.title') : loading.value ? t('menu.work
 }
 
 .chapter-content :deep(p) {
+  line-height: 2;
   font-family: "宋体", SimSun, serif;
 }
 

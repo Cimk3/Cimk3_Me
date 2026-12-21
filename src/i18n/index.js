@@ -62,6 +62,6 @@ export const messages = {
 }
 
 let savedLocale
-try { savedLocale = localStorage.getItem('locale') } catch { /* Storage may be unavailable. */ }
-const i18n = createI18n({ legacy: false, locale: savedLocale === 'en' ? 'en' : 'zh', fallbackLocale: 'zh', messages })
+try { savedLocale = localStorage.getItem('holiday.locale') } catch { /* Storage may be unavailable. */ }
+const i18n = createI18n({ legacy: false, locale: savedLocale === 'zh' ? 'zh' : 'en', fallbackLocale: 'zh', messages })
 export default i18n

@@ -111,7 +111,7 @@ function backToTop() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     contentEl.value.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' })
 }
-christmas.value = readSetting('christmas') === 'on'
+christmas.value = readSetting('holiday.christmas') !== 'off'
 const { playing, playPending, currentSrc, togglePlay, nextTrack, onAudioError } = useMusic(audioEl, christmas)
 function saveSetting(key, value) {
     try { localStorage.setItem(key, value) } catch { ElMessage.warning(t('msg.saveFailed')) }
@@ -130,7 +130,7 @@ const menus = computed(() => [
 //切换中英文
 const toggleLocale = () => {
     locale.value = locale.value === 'zh' ? 'en' : 'zh'
-    saveSetting('locale', locale.value)
+    saveSetting('holiday.locale', locale.value)
 }
 
 const activeMenu = computed(() => {
@@ -195,7 +195,7 @@ watch([accent, christmas], ([color, festive]) => {
 function setChristmas(enabled) {
     startPaletteChange()
     christmas.value = enabled
-    saveSetting('christmas', enabled ? 'on' : 'off')
+    saveSetting('holiday.christmas', enabled ? 'on' : 'off')
 }
 function toggleAccent() {
     if (christmas.value) return setChristmas(false)

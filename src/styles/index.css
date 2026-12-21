@@ -47,6 +47,33 @@ html.dark[data-accent="pink"] {
   --accent-wash: #401c30;
 }
 
+:root[data-accent="christmas"] {
+  --content-bg: #fffdf7;
+  --bg-color: #f2f5ed;
+  --text-color: #12382e;
+  --text-secondary: #50665d;
+  --border-color: #dae4da;
+  --link-color: #b3233c;
+  --accent-wash: #fce9e8;
+  --accent-fill: #b3233c;
+  --button-hover: #931531;
+  --accent-on-image: #ffd693;
+  --accent-on-cover: #ffe1ae;
+  --pine: #14654e;
+}
+html.dark[data-accent="christmas"] {
+  --content-bg: #081e1b;
+  --bg-color: #102e29;
+  --text-color: #fff8e9;
+  --text-secondary: #b2c9bf;
+  --border-color: #28483f;
+  --link-color: #ff9a9f;
+  --accent-wash: #44262c;
+  --pine: #83d6b2;
+  --sidebar-overlay: #081e1be8;
+  --content-overlay: #081e1bf0;
+}
+
 :root, html.dark {
   --el-color-primary: var(--link-color);
   --el-color-primary-light-5: color-mix(in srgb, var(--link-color) 50%, var(--content-bg));

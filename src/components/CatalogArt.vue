@@ -27,4 +27,7 @@ const position = computed(() => {
   pointer-events: none;
   transition: transform .55s var(--ease);
 }
+html[data-accent="christmas"] .catalog-art {
+  background-image: url('../assets/catalog-christmas.webp');
+}
 </style>

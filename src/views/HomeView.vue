@@ -15,7 +15,29 @@
           </router-link>
         </div>
         <div class="illustration" aria-hidden="true">
-          <img src="/images/portrait-blue.webp" width="1024" height="819" fetchpriority="high" alt="" />
+          <img :src="christmas ? '/images/portrait-christmas.webp' : '/images/portrait-blue.webp'"
+            width="1024" height="819" fetchpriority="high" alt="" />
+          <svg v-if="christmas" class="winter" viewBox="0 0 600 480" fill="none">
+            <path d="M0 0Q300 108 600 0" stroke="var(--pine)" stroke-width="2"/>
+            <g v-for="i in 15" :key="i" :transform="`translate(${i*37.5} ${216*i*(16-i)/256})`">
+              <path d="M0 0v7" stroke="var(--pine)" stroke-width="3"/>
+              <circle cy="11" r="6" :fill="['#ca3046','#ffc557','var(--pine)'][i%3]"/>
+              <circle v-if="i%3===1" cy="11" r="13" fill="#ffcb58" opacity=".24"/>
+            </g>
+            <g v-for="x in [65,122,501,550]" :key="x" :transform="`translate(${x} ${216*x*(600-x)/360000})`">
+              <path d="M0 0v58" stroke="#ce9837" :stroke-dasharray="x%2 ? '58' : '28 58'"/>
+              <g v-if="x%2">
+                <circle cy="73" r="17" fill="#c63346"/>
+                <path d="M-16 69l8 8 8-8 8 8 8-8" stroke="#ffecc2" stroke-width="3"/>
+                <path d="M-4 56h8" stroke="#dba447" stroke-width="6"/>
+              </g>
+              <path v-else d="M0 25l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1Z" fill="#e8ac40"/>
+            </g>
+            <g v-for="i in 24" :key="'snow'+i" :transform="`translate(${(i*137)%591} ${100+(i*73)%337})`">
+              <path class="flake" :style="{animationDelay: -i*.7+'s'}" d="M0-6v12M-5-3l10 6M-5 3l10-6"
+                :stroke="i%3 ? '#9bc8d6' : '#edba60'" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </svg>
         </div>
       </template>
     </section>
@@ -24,7 +46,7 @@
     <LoadError v-else-if="discoveryError" :error="discoveryError" @retry="loadDiscovery" />
     <section v-else-if="currentProject" v-reveal class="home-recommendation" aria-labelledby="home-recommendation-title">
       <div class="cover">
-        <img src="/images/operation-iron-rain.webp" :alt="t('project.ironRainCover')" width="1280" height="720" />
+        <img :src="featuredCover.src" :alt="t(featuredCover.alt)" width="1280" height="720" />
       </div>
       <div class="recommendation-copy">
         <p class="recommendation-label">{{ t('home.current') }}</p>
@@ -48,7 +70,7 @@ import LoadError from '@/components/LoadError.vue'
 import HomeDiscover from '@/components/HomeDiscover.vue'
 import { computed, ref, onUnmounted } from 'vue'
 import { marked } from 'marked'
-import { showBg } from '@/store/ui'
+import { showBg, featuredCover, christmas } from '@/store/ui'
 import { localized, newestFirst } from '@/utils/content-data.mjs'
 import { resolveFeatured } from '@/utils/home-data.mjs'
 const { t, locale } = useI18n()
@@ -144,7 +166,18 @@ h1 span {
 .invitation:active { transform: scale(.98); }
 .el-icon { flex-shrink: 0; font-size: 18px; transition: transform .35s var(--ease); }
 .invitation:hover .el-icon { transform: translate(3px,-3px); }
-.illustration { width: 106%; justify-self: center; }
+.illustration { position: relative; width: 106%; justify-self: center; }
+.winter { position: absolute; inset: 0; width: 100%; pointer-events: none; }
+.illustration:has(.winter) img { position: relative; z-index: 1; }
+html[data-accent="christmas"] .hero:not(.has-bg) .slogan { color: var(--pine); }
+@media (prefers-reduced-motion: no-preference) {
+  .flake { animation: snowfall 7s linear infinite; }
+}
+@keyframes snowfall {
+  0% { transform: translate(-6px,-32px); opacity: 0; }
+  35%,65% { opacity: .85; }
+  100% { transform: translate(6px,32px); opacity: 0; }
+}
 .illustration img { display: block; width: 100%; height: auto; }
 @media (prefers-reduced-motion: no-preference) {
   .profile > * { animation: enter .72s var(--ease) backwards; }
@@ -179,6 +212,7 @@ h1 span {
   overflow: hidden;
 }
 .cover { overflow: hidden; height: 100%; }
+html[data-accent="christmas"] .cover img { object-position: 88% 40%; }
 .cover img {
   display: block;
   width: 100%;

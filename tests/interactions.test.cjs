@@ -31,12 +31,40 @@ async function musicHarness(t, playlist = async () => [{ src: 'one.mp3' }, { src
     '@/utils/content': { fetchJson: playlist }
   })
   let state
-  const app = renderer.createApp({ setup() { state = useMusic(vue.ref(audio)); return () => null } })
+  const christmas = vue.ref(false)
+  const app = renderer.createApp({ setup() { state = useMusic(vue.ref(audio), christmas); return () => null } })
   app.mount({})
   t.after(() => app.unmount())
   await flush()
-  return { state, audio, messages }
+  return { state, audio, messages, christmas }
 }
+
+test('Christmas music pauses, stays exclusive and restores the regular track', async t => {
+  const { state, audio, christmas } = await musicHarness(t)
+  await state.nextTrack()
+  audio.currentTime = 42
+  christmas.value = true
+  await flush()
+  assert.equal(state.currentSrc.value, '/music/last-christmas.mp3')
+  assert.equal(audio.paused, false)
+  audio.currentTime = 12
+  await state.togglePlay()
+  await state.nextTrack()
+  assert.equal(audio.paused, true)
+  await state.togglePlay()
+  assert.equal(audio.paused, false)
+  christmas.value = false
+  await flush()
+  assert.equal(state.currentSrc.value, 'two.mp3')
+  assert.equal(audio.currentTime, 42)
+  assert.equal(audio.paused, false)
+  christmas.value = true
+  await flush()
+  await state.togglePlay()
+  christmas.value = false
+  await flush()
+  assert.equal(audio.paused, true)
+})
 
 test('music follows actual playback, pauses, and retries after a rejected play', async t => {
   const { state, audio, messages } = await musicHarness(t)

@@ -42,16 +42,23 @@
                     :aria-pressed="playing" :aria-busy="playPending">
                     <el-icon :size="18"><VideoPause v-if="playing" /><Headset v-else /></el-icon>
                 </button>
-                <button type="button" class="tool music-next" @click="nextTrack" :title="t('tooltip.next')" :aria-label="t('tooltip.next')">
+                <button v-if="!christmas" type="button" class="tool music-next" @click="nextTrack" :title="t('tooltip.next')" :aria-label="t('tooltip.next')">
                     <el-icon :size="18"><DArrowRight /></el-icon>
                 </button>
                 <button type="button" class="tool bg-toggle" :class="{ active: showBg }" @click="toggleBg" :title="t('tooltip.background')" :aria-label="t('tooltip.background')" :aria-pressed="showBg">
                     <el-icon :size="18"><Picture /></el-icon>
                 </button>
+                <button type="button" class="tool festive" :aria-pressed="christmas" :title="festiveLabel"
+                    :aria-label="festiveLabel" @click="setChristmas(!christmas)">
+                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3 6 11h3l-5 7h16l-5-7h3Z M12 18v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                        <path fill="#d59b39" d="M12 0l1.1 2.6L16 3l-2.2 1.9.7 2.8L12 6.2 9.5 7.7l.7-2.8L8 3l2.9-.4Z"/>
+                    </svg>
+                </button>
                 <button type="button" class="tool accent-toggle" @click="toggleAccent"
                     :title="accentLabel" :aria-label="accentLabel">
                     <span v-for="color in ['blue', 'pink']" :key="color" class="swatch" :class="color" aria-hidden="true">
-                        <el-icon v-if="accent === color" :size="12"><Check /></el-icon>
+                        <el-icon v-if="!christmas && accent === color" :size="12"><Check /></el-icon>
                     </span>
                 </button>
                 <button type="button" class="tool theme-toggle" @click="toggleTheme" :title="t('tooltip.theme')" :aria-label="t('tooltip.theme')" :aria-pressed="isDark">
@@ -69,8 +76,18 @@
                     <component :is="Component" :key="$route.path" />
                 </transition>
             </router-view>
+            <footer class="site-footer">
+                <div class="footer-row">
+                    <span>© {{ year }} <strong>Cimk3</strong></span>
+                    <router-link to="/connect">{{ t('menu.connect') }}</router-link>
+                    <button type="button" @click="backToTop">
+                        {{ locale === 'zh' ? '回到顶部' : 'Back to top' }}
+                        <el-icon><Top /></el-icon>
+                    </button>
+                </div>
+            </footer>
         </main>
-        <audio ref="audioEl" :src="currentSrc" preload="none" @playing="playing = true" @pause="playing = false"
+        <audio ref="audioEl" :src="currentSrc || undefined" :loop="christmas" preload="none" @playing="playing = true" @pause="playing = false"
             @ended="nextTrack" @error="onAudioError"></audio>
     </div>
 </template>
@@ -79,16 +96,23 @@
 import { useRoute } from 'vue-router'
 import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Check, Picture, ArrowDown, Headset, VideoPause, DArrowRight, Expand } from '@element-plus/icons-vue'
+import { Check, Picture, ArrowDown, Headset, VideoPause, DArrowRight, Expand, Top } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import { useMusic } from '@/composables/useMusic'
-import { showBg } from '@/store/ui'
+import { showBg, christmas } from '@/store/ui'
 
 const { t, locale } = useI18n()
 const route = useRoute()
 const audioEl = ref(null)
 const contentEl = ref(null)
-const { playing, playPending, currentSrc, togglePlay, nextTrack, onAudioError } = useMusic(audioEl)
+const year = new Date().getFullYear()
+function backToTop() {
+    contentEl.value.focus({ preventScroll: true })
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    contentEl.value.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' })
+}
+christmas.value = readSetting('christmas') === 'on'
+const { playing, playPending, currentSrc, togglePlay, nextTrack, onAudioError } = useMusic(audioEl, christmas)
 function saveSetting(key, value) {
     try { localStorage.setItem(key, value) } catch { ElMessage.warning(t('msg.saveFailed')) }
 }
@@ -160,10 +184,21 @@ function readSetting(key) {
 }
 
 const accent = ref(readSetting('accent') === 'pink' ? 'pink' : 'blue')
-const nextAccent = computed(() => accent.value === 'blue' ? 'pink' : 'blue')
+const festiveLabel = computed(() => locale.value === 'zh'
+    ? (christmas.value ? '关闭圣诞限定主题' : '开启圣诞限定主题')
+    : (christmas.value ? 'Turn off Christmas theme' : 'Turn on Christmas theme'))
+const nextAccent = computed(() => christmas.value ? accent.value : accent.value === 'blue' ? 'pink' : 'blue')
 const accentLabel = computed(() => t('tooltip.' + nextAccent.value))
-watch(accent, color => { document.documentElement.dataset.accent = color }, { immediate: true })
+watch([accent, christmas], ([color, festive]) => {
+    document.documentElement.dataset.accent = festive ? 'christmas' : color
+}, { immediate: true })
+function setChristmas(enabled) {
+    startPaletteChange()
+    christmas.value = enabled
+    saveSetting('christmas', enabled ? 'on' : 'off')
+}
 function toggleAccent() {
+    if (christmas.value) return setChristmas(false)
     accent.value = nextAccent.value
     saveSetting('accent', accent.value)
 }
@@ -177,15 +212,18 @@ function finishThemeSwitch() {
     cancelAnimationFrame(themeFrame)
     root.classList.remove('switching-theme')
 }
-function toggleTheme() {
+function startPaletteChange() {
     // Keep the new palette together for one paint, even on rapid clicks.
     cancelAnimationFrame(themeFrame)
     root.classList.add('switching-theme')
-    isDark.value = !isDark.value
-    root.classList.toggle('dark', isDark.value)
     themeFrame = requestAnimationFrame(() => {
         themeFrame = requestAnimationFrame(finishThemeSwitch)
     })
+}
+function toggleTheme() {
+    startPaletteChange()
+    isDark.value = !isDark.value
+    root.classList.toggle('dark', isDark.value)
     saveSetting('theme', isDark.value ? 'dark' : 'light')
 }
 
@@ -207,7 +245,6 @@ const contentBgStyle = {
     position: relative;
     z-index: 10;
     background: var(--content-bg) center / cover;
-    border-bottom: 1px solid var(--border-color);
 }
 .masthead-inner {
     height: var(--bar);
@@ -268,6 +305,7 @@ nav { gap: clamp(22px, 2.45vw, 40px); font-size: 15px; }
 @keyframes unfold { from { opacity: 0; transform: translateY(-6px); } }
 #ideas a { gap: 12px; padding: 12px; border-radius: 9px; }
 .tools { gap: 2px; }
+.festive[aria-pressed=true] { color: var(--link-color); background: var(--accent-wash); border-radius: 50%; }
 .tool {
     width: 38px;
     height: 38px;
@@ -299,18 +337,49 @@ nav { gap: clamp(22px, 2.45vw, 40px); font-size: 15px; }
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    padding-bottom: 88px;
+    display: flex;
+    flex-direction: column;
     scroll-padding: 24px;
     background: var(--content-bg);
     outline: none;
 }
 .content > :not(.home) { margin-top: clamp(36px, 5vw, 72px); }
-.content > * { width: var(--frame); margin-inline: auto; }
+.content > * { flex-shrink: 0; width: var(--frame); margin-inline: auto; }
+.content > .site-footer { margin-top: auto; padding-top: clamp(48px, 7vw, 88px); }
+.footer-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px clamp(16px, 3vw, 36px);
+    border-top: 1px solid var(--border-color);
+    padding: 24px 0 calc(28px + env(safe-area-inset-bottom));
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+.footer-row span { margin-right: auto; }
+.footer-row strong { color: var(--text-color); letter-spacing: -.03em; }
+.footer-row :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 7px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+.footer-row :is(a, button):hover, .footer-row .el-icon { color: var(--link-color); }
+.footer-row .el-icon { font-size: 17px; transition: transform .2s var(--ease); }
+@media (prefers-reduced-motion: no-preference) {
+    .footer-row button:hover .el-icon { transform: translateY(-3px); }
+}
 .fade-slide-enter-active { transition: opacity .32s, transform .4s var(--ease); }
 .fade-slide-leave-active { transition: opacity .14s; }
 .fade-slide-enter-from { opacity: 0; transform: translateY(10px); }
 .fade-slide-leave-to { opacity: 0; }
-@media (max-width: 1120px) {
+@media (max-width: 1210px) {
     nav { gap: 18px; font-size: 14px; }
 }
 @media (max-width: 1000px) {
@@ -352,10 +421,11 @@ nav { gap: clamp(22px, 2.45vw, 40px); font-size: 15px; }
     .masthead-inner { width: calc(100% - 24px); }
     .tool { width: 34px; }
 }
-@media (max-width: 376px) {
+@media (max-width: 430px) {
     .logo-avatar { display: none; }
 }
-@media (max-width: 330px) {
-    .tool { width: 32px; }
+@media (max-width: 365px) {
+    .tool { width: 29px; }
+    .logo { font-size: 18px; }
 }
 </style>

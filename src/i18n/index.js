@@ -13,7 +13,8 @@ export const messages = {
     project: {
       details: '项目细节', scenario: '为什么做', experience: '怎么用', tradeoff: '开发笔记',
       updates: '更新记录', highlights: '功能亮点', approach: '制作方式', source: '查看源码', website: '官网',
-      demo: '在线试玩', technologies: '所用技术', allTechnologies: '全部技术', ironRainCover: '《代号：铁雨》游戏实拍，雨中的林地与水洼反光'
+      christmasCover: '飘雪的小镇里，圣诞老人和驯鹿笑着打招呼',
+      demo: '在线试玩', technologies: '所用技术', allTechnologies: '全部技术', ironRainCover: '《代号：铁雨》封面，雨夜林中，一名身披雨衣的人望向亮着红灯的地下入口'
     },
     resources: {
       intro: '这里收了些学前端、写代码和做游戏模组时用得上的文档和工具。',
@@ -41,7 +42,8 @@ export const messages = {
     project: {
       details: 'Project details', scenario: 'Why I built it', experience: 'How it works', tradeoff: 'Development notes',
       updates: 'Updates', highlights: 'Highlights', approach: 'How it was made', source: 'Source code', website: 'Website',
-      demo: 'Play online', technologies: 'Technologies', allTechnologies: 'All technologies', ironRainCover: 'Operation // Iron Rain gameplay showing rain and reflections in the woodland'
+      christmasCover: 'Santa waves beside a smiling reindeer in a snowy village',
+      demo: 'Play online', technologies: 'Technologies', allTechnologies: 'All technologies', ironRainCover: 'Operation // Iron Rain cover art showing a hooded figure facing a red-lit bunker in a rain-soaked forest'
     },
     resources: {
       intro: 'Docs and tools for learning web development, writing code and making game mods.',

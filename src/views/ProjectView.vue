@@ -15,7 +15,7 @@
           :class="{ 'is-featured': project.id === featuredId, selected: project.id === route.query.project }">
           <div class="project-copy">
             <div v-if="project.id === featuredId" class="project-cover">
-              <img v-if="!coverFailed" src="/images/operation-iron-rain.webp" :alt="t('project.ironRainCover')"
+              <img v-if="!coverFailed" :src="featuredCover.src" :alt="t(featuredCover.alt)"
                 width="1280" height="720" fetchpriority="high" @error="coverFailed = true" />
             </div>
             <CatalogArt v-else :item="project.id" />
@@ -73,12 +73,14 @@ import { fetchJson } from '@/utils/content'
 import { localized } from '@/utils/content-data.mjs'
 import { useMountedContent } from '@/composables/useContent'
 import CatalogArt from '@/components/CatalogArt.vue'
+import { featuredCover } from '@/store/ui'
 import LoadError from '@/components/LoadError.vue'
 
 const { t, locale } = useI18n()
 const { data: projects, loading, error, load } = useMountedContent(() => fetchJson('/data/projects.json'), [])
 const featuredId = 'operation-iron-rain'
 const coverFailed = ref(false)
+watch(featuredCover, () => { coverFailed.value = false })
 const expanded = ref(new Set())
 const hasDetails = project => project.highlights?.length || project.approach || project.caseStudy
 function toggleDetails(id) {
@@ -282,5 +284,15 @@ watch([projects, () => route.query.project], async () => {
   .card-tags { max-width: 100%; margin-bottom: 14px; }
   .catalog-art { top: 12px; right: 8px; max-width: 108px; }
   .project-link, .case-toggle { font-size: 13px; gap: 4px; }
+}
+html[data-accent="christmas"] .is-featured .project-copy { background: #103c32; }
+html[data-accent="christmas"] .project-cover img { object-position: 90% 35%; }
+html[data-accent="christmas"] .project-cover::after {
+  background: linear-gradient(90deg, #103c32, #103c32f5 17%, #103c32ad 33%, transparent 59%);
+}
+@media (max-width: 680px) {
+  html[data-accent="christmas"] .project-cover::after {
+    background: linear-gradient(transparent 62%, #103c32);
+  }
 }
 </style>

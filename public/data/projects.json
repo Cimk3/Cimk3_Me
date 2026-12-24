@@ -322,5 +322,66 @@
         "href": "https://github.com/Cimk3/Yabhu"
       }
     ]
+  },
+  {
+    "id": "project-45e76985",
+    "zh": {
+      "title": "Lexrill",
+      "description": "Lexrill 是一款将英语单词记忆与键盘输入训练相结合的开源学习工具。灵感来源于 Qwerty Learner，重新设计了界面与交互体验，采用淡粉色调、极简布局和流畅的动态效果，营造专注、舒适的学习环境。支持多种练习模式、个性化词库与学习数据统计，同时适配桌面端和移动端。无需注册，即开即练。",
+      "tags": [
+        "Vue3",
+        "TypeScript",
+        "JavaScript",
+        "Python"
+      ],
+      "highlights": [
+        "支持跟打、默写、错词复习和短句训练四种学习模式",
+        "内置四六级、考研、日常交流及计算机专业英语词库",
+        "逐字母实时校验，支持整词重打与退格纠错",
+        "智能收录高频错词，支持针对性复习",
+        "实时统计打字速度、首次正确率与有效练习时间",
+        "支持英美发音、自动朗读与释义隐藏",
+        "移动端内置专用英文键盘，避免系统输入法干扰",
+        "支持 CSV 和 JSON 自定义词库导入",
+        "本地保存学习进度，支持数据备份与恢复",
+        "浅色与深色双主题，融合玻璃质感与动态交互",
+        "纯前端架构，无需注册，开箱即用"
+      ],
+      "approach": "个人策划与设计，AI 辅助开发（OpenAI Codex）"
+    },
+    "en": {
+      "title": "Lexrill",
+      "description": "Lexrill is an open-source learning tool that combines English vocabulary memorization with keyboard typing training. Inspired by Qwerty Learner, it features a redesigned interface and interaction experience, using a soft pink color palette, a minimalist layout, and smooth animations to create a focused and comfortable learning environment. It supports multiple practice modes, personalized word lists, and learning data statistics, and is adapted for both desktop and mobile. No registration is required—just open it and start practicing.",
+      "tags": [
+        "Vue3",
+        "TypeScript",
+        "JavaScript",
+        "Python"
+      ],
+      "highlights": [
+        "Supports four learning modes: follow-along typing, dictation, mistake review, and short-sentence practice",
+        "Built-in word lists for CET-4/6, postgraduate entrance exam, daily conversation, and computer science English",
+        "Real-time letter-by-letter validation, with whole-word retyping and backspace correction",
+        "Smartly collects frequently missed words and supports targeted review",
+        "Real-time statistics for typing speed, first-attempt accuracy, and effective practice time",
+        "Supports British and American pronunciation, auto-read-aloud, and hiding definitions",
+        "Built-in dedicated English keyboard on mobile to avoid interference from system input methods",
+        "Supports custom word list import via CSV and JSON",
+        "Saves learning progress locally, with data backup and restore",
+        "Light and dark themes, combining glassmorphism with dynamic interactions",
+        "Pure front-end architecture, no registration required, ready out of the box"
+      ],
+      "approach": "Personal planning and design, with AI-assisted development (OpenAI Codex)"
+    },
+    "links": [
+      {
+        "kind": "source",
+        "href": "https://github.com/Cimk3/Lexrill"
+      },
+      {
+        "kind": "website",
+        "href": "https://lexrill.pages.dev/"
+      }
+    ]
   }
 ]

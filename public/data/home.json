@@ -27,6 +27,17 @@
   ],
   "updates": [
     {
+      "id": "note-project-45e76985-db14acbf",
+      "date": "2026-12-24",
+      "to": "/project?project=project-45e76985",
+      "title": "Lexrill",
+      "description": "Lexrill 是一款将英语单词记忆与键盘输入训练相结合的开源学习工具。灵感来源于 Qwerty Learner，重新设计了界面与交互体验，采用淡粉色调、极简布局和流畅的动态效果，营造专注、舒适的学习环境。支持多种练习模式、个性化词库与学习数据统计，同时适配桌面端和移动端。无需注册，即开即练。",
+      "en": {
+        "title": "Lexrill",
+        "description": "Lexrill is an open-source learning tool that combines English vocabulary memorization with keyboard typing training. Inspired by Qwerty Learner, it features a redesigned interface and interaction experience, using a soft pink color palette, a minimalist layout, and smooth animations to create a focused and comfortable learning environment. It supports multiple practice modes, personalized word lists, and learning data statistics, and is adapted for both desktop and mobile. No registration is required—just open it and start practicing."
+      }
+    },
+    {
       "id": "site-redesign",
       "date": "2026-12-13",
       "title": "又把我的个人主页折腾了一遍",

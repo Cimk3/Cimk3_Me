@@ -4,7 +4,11 @@
     "zh": {
       "title": "代号：铁雨",
       "description": "一款在浏览器里玩的第一人称 PvE 射击游戏。两关分别设在雨夜的林地和地下设施里。",
-      "tags": ["TypeScript", "Three.js", "Web Audio API"],
+      "tags": [
+        "TypeScript",
+        "Three.js",
+        "Web Audio API"
+      ],
       "highlights": [
         "场景、模型和音效由程序生成",
         "可在 3D 预览中旋转、缩放模型并查看配件变化"
@@ -13,15 +17,25 @@
     "en": {
       "title": "Operation // Iron Rain",
       "description": "A first-person PvE shooter you can play in your browser. The two levels take you through a forest on a rainy night and an underground facility.",
-      "tags": ["TypeScript", "Three.js", "Web Audio API"],
+      "tags": [
+        "TypeScript",
+        "Three.js",
+        "Web Audio API"
+      ],
       "highlights": [
         "Procedurally generated environments, models, and sound",
         "Rotate and zoom the 3D preview to see attachment changes"
       ]
     },
     "links": [
-      { "kind": "demo", "href": "https://cimk3.github.io/OperationIronRain/" },
-      { "kind": "source", "href": "https://github.com/Cimk3/OperationIronRain" }
+      {
+        "kind": "demo",
+        "href": "https://cimk3.github.io/OperationIronRain/"
+      },
+      {
+        "kind": "source",
+        "href": "https://github.com/Cimk3/OperationIronRain"
+      }
     ]
   },
   {
@@ -267,6 +281,45 @@
       {
         "kind": "updates",
         "href": "https://github.com/Cimk3/A-Bite-of-Time/releases"
+      }
+    ]
+  },
+  {
+    "id": "project-723ce5e2",
+    "zh": {
+      "title": "Yabhu",
+      "description": "Yabhu 是一个用 C++17 写的小型关系型数据库，自带命令行客户端（yabhu_cli）和基于 Qt 6 Widgets 的桌面界面（yabhu_gui）。两边共用同一套内核库 yabhu_core",
+      "tags": [
+        "C++",
+        "Qt",
+        "Database",
+        "DBMS"
+      ],
+      "highlights": [
+        "不是在MySQL简单套一层",
+        "关系型数据库"
+      ],
+      "approach": "使用Kimi K3.1 Pro、ChatGPT 6.3 Astra和Gemini Neno辅助开发"
+    },
+    "en": {
+      "title": "Yabhu",
+      "description": "Yabhu is a small relational database written in C++17, featuring a command-line client (yabhu_cli) and a Qt 6 Widgets-based desktop interface (yabhu_gui). Both share the same core library, yabhu_core.",
+      "tags": [
+        "C++",
+        "Qt",
+        "Database",
+        "DBMS"
+      ],
+      "highlights": [
+        "Not a simple wrapper over MySQL",
+        "Relational database"
+      ],
+      "approach": "Developed with assistance from Kimi K3.1 Pro, ChatGPT 6.3 Astra, and Gemini Neno."
+    },
+    "links": [
+      {
+        "kind": "source",
+        "href": "https://github.com/Cimk3/Yabhu"
       }
     ]
   }

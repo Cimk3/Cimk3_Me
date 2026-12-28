@@ -1,0 +1,60 @@
+{
+  "title": "夜不收",
+  "description": "楚明自幼体弱，天生阴阳眼，由经营寿材铺的老道士许长庚抚养长大。师父教过的道法，他尽可施展，唯独那些与生俱来的符咒，绝不能画完最后一笔。\n进入沅州大学后，楚明结识了热爱纪录片的陈拾。从深夜的阶梯教室，到后山传来的哭声，一桩桩离奇事件逐渐打破了平静的校园生活，也牵出尘封多年的往事。\n《夜不收》是一部融合民俗灵异、悬疑探案与青春情感的都市幻想小说，讲述阴阳交界处的人间百态，以及少年在生死与离别中逐渐成长的故事。",
+  "en": {
+    "title": "Nightwardens",
+    "description": "Born with a frail body and the ability to see spirits, Chu Ming was raised by Xu Changgeng, an elderly Taoist priest who runs a coffin shop. He is free to practice the arts his master has taught him, but there is one rule: he must never complete the final stroke of the talismans he instinctively knows how to draw.\n\nAt Yuanzhou University, Chu Ming meets Chen Shi, an aspiring documentary filmmaker. From a lecture hall haunted after dark to mysterious cries echoing from the hills behind campus, a series of strange incidents disrupts their ordinary university lives and gradually uncovers a past long buried.\n\nNightwardens is an urban fantasy novel blending Chinese folklore, supernatural mysteries, and the tenderness of youth. It follows a young man's journey through a world where the living and the dead meet, as he comes to understand life, loss, and what it means to grow up."
+  },
+  "id": "work-99ecf6d6",
+  "chapters": [
+    {
+      "id": "ch-b9025333",
+      "title": "第一章　晚自习",
+      "kind": "story",
+      "en": {
+        "title": "第一章　晚自习"
+      }
+    },
+    {
+      "id": "ch-57a99e1e",
+      "title": "第二章　遇鬼",
+      "kind": "story",
+      "en": {
+        "title": "第二章　遇鬼"
+      }
+    },
+    {
+      "id": "ch-5021a9ce",
+      "title": "第三章　录像",
+      "kind": "story",
+      "en": {
+        "title": "第三章　录像"
+      }
+    },
+    {
+      "id": "ch-be6033aa",
+      "title": "第四章　别放了",
+      "kind": "story",
+      "en": {
+        "title": "第四章　别放了"
+      }
+    },
+    {
+      "id": "ch-332d0413",
+      "title": "第五章　长庚寿材",
+      "kind": "story",
+      "en": {
+        "title": "第五章　长庚寿材"
+      }
+    },
+    {
+      "id": "ch-d26edcb0",
+      "title": "第六章　照片背面",
+      "kind": "story",
+      "en": {
+        "title": "第六章　照片背面"
+      }
+    }
+  ],
+  "cover": "/images/studio-2f8fa619ad883e97bee20249.webp"
+}

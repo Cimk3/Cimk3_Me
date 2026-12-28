@@ -27,6 +27,17 @@
   ],
   "updates": [
     {
+      "id": "note-work-99ecf6d6-c9afd3ab",
+      "date": "2026-12-28",
+      "to": "/works/work-99ecf6d6",
+      "title": "夜不收",
+      "description": "一双阴阳眼，一部摄像机。两个大学生因一桩校园怪谈相识，自此踏入阴阳两界的隐秘之中。",
+      "en": {
+        "title": "Nightwardens",
+        "description": "A pair of eyes that see the dead. A video camera that captures the living. Brought together by a mysterious campus incident, two university students find themselves drawn into the hidden world between life and death."
+      }
+    },
+    {
       "id": "note-project-45e76985-db14acbf",
       "date": "2026-12-24",
       "to": "/project?project=project-45e76985",
